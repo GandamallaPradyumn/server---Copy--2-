@@ -1,0 +1,73 @@
+2026-11-04 17:50:03,140 [INFO] Initializing Playwright Chromium automation session...
+2026-11-04 17:50:04,392 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-04 17:50:04,392 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-04 17:50:04,392 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-04 17:50:04,393 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-04 17:50:15,069 [INFO] Entered User ID: JN@AI
+2026-11-04 17:50:16,949 [INFO] Entered Password.
+2026-11-04 17:50:18,187 [INFO] CAPTCHA Solved in-code: '7 - 1' = 6
+2026-11-04 17:50:19,818 [INFO] Entered and committed CAPTCHA: 6
+2026-11-04 17:50:19,829 [INFO] Clicking Login button...
+2026-11-04 17:50:21,203 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-04 17:50:37,162 [ERROR] Error in JN Schedule Date Check: Locator.wait_for: Target page, context or browser has been closed
+Call log:
+  - waiting for locator("section[data-testid='stSidebar']").locator("div[data-testid='stSelectbox']").first to be visible
+
+2026-11-04 17:50:37,303 [WARNING] Could not take screenshot for phase_1_jn_check_failed: Page.screenshot: Target page, context or browser has been closed
+2026-11-04 17:50:37,303 [ERROR] Step 1 (JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE) failed. Aborting further execution.
+2026-11-04 17:50:37,304 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: FAILED
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-04 17:50:03
+Execution End Time:   2026-11-04 17:50:37
+Total Duration:       34.16 seconds
+Log File:             logs\automation_run_2026-11-04_175003.log
+========================================================
+
+2026-11-04 17:50:37,304 [ERROR] FAILURE CAUSE: JN Check Failed: Locator.wait_for: Target page, context or browser has been closed
+Call log:
+  - waiting for locator("section[data-testid='stSidebar']").locator("div[data-testid='stSelectbox']").first to be visible
+

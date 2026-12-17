@@ -50,14 +50,14 @@ def get_depots_by_region(region):
     conn.close()
 
     return depots
-def run_pipeline():
-    return run_daily_pipeline()
+def run_pipeline(**kwargs):
+    return run_daily_pipeline(**kwargs)
 
-def run_prediction():
-    return run_demand_prediction()
+def run_prediction(**kwargs):
+    return run_demand_prediction(**kwargs)
 
-def run_scheduling():
-    return run_supply_scheduling()
+def run_scheduling(**kwargs):
+    return run_supply_scheduling(**kwargs)
 # ──────────────────────────────────────────────────────────────────────────
 # Sidebar — Daily Operations
 # ──────────────────────────────────────────────────────────────────────────

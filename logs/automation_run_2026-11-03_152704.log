@@ -1,0 +1,92 @@
+2026-11-03 15:27:04,082 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 15:27:04,941 [INFO] 
+--- Starting Step 1: AI DASHBOARD LOGIN ---
+2026-11-03 15:27:04,942 [INFO] === PHASE 1: AI DASHBOARD LOGIN ===
+2026-11-03 15:27:04,942 [INFO] Navigating to AI Dashboard: http://172.16.17.241:8501
+2026-11-03 15:27:11,869 [INFO] Entered User ID: admin
+2026-11-03 15:27:13,272 [INFO] Entered Password explicitly between User ID and CAPTCHA.
+2026-11-03 15:27:14,278 [INFO] Solving CAPTCHA automatically in-code (Attempt 1/5)...
+2026-11-03 15:27:15,567 [INFO] CAPTCHA Solved in-code: '12 - 12' = 0
+2026-11-03 15:27:16,747 [INFO] Login button disabled; pressing Enter on CAPTCHA to trigger state update...
+2026-11-03 15:27:17,883 [INFO] Clicking Login button...
+2026-11-03 15:27:18,009 [INFO] Login button clicked.
+2026-11-03 15:27:30,018 [WARNING] Login attempt 1 failed: . Retrying in-code...
+2026-11-03 15:27:31,531 [INFO] Solving CAPTCHA automatically in-code (Attempt 2/5)...
+2026-11-03 15:27:32,812 [INFO] CAPTCHA Solved in-code: '12 - 12' = 0
+2026-11-03 15:27:33,994 [INFO] Login button disabled; pressing Enter on CAPTCHA to trigger state update...
+2026-11-03 15:27:35,124 [INFO] Clicking Login button...
+2026-11-03 15:27:35,248 [INFO] Login button clicked.
+2026-11-03 15:27:47,255 [WARNING] Login attempt 2 failed: . Retrying in-code...
+2026-11-03 15:27:48,768 [INFO] Solving CAPTCHA automatically in-code (Attempt 3/5)...
+2026-11-03 15:27:50,039 [INFO] CAPTCHA Solved in-code: '12 - 12' = 0
+2026-11-03 15:27:51,230 [INFO] Login button disabled; pressing Enter on CAPTCHA to trigger state update...
+2026-11-03 15:27:52,352 [INFO] Clicking Login button...
+2026-11-03 15:27:52,476 [INFO] Login button clicked.
+2026-11-03 15:28:04,494 [WARNING] Login attempt 3 failed: . Retrying in-code...
+2026-11-03 15:28:05,996 [INFO] Solving CAPTCHA automatically in-code (Attempt 4/5)...
+2026-11-03 15:28:07,300 [INFO] CAPTCHA Solved in-code: '12 - 12' = 0
+2026-11-03 15:28:08,489 [INFO] Login button disabled; pressing Enter on CAPTCHA to trigger state update...
+2026-11-03 15:28:09,622 [INFO] Clicking Login button...
+2026-11-03 15:28:09,749 [INFO] Login button clicked.
+2026-11-03 15:28:21,764 [WARNING] Login attempt 4 failed: . Retrying in-code...
+2026-11-03 15:28:23,269 [INFO] Solving CAPTCHA automatically in-code (Attempt 5/5)...
+2026-11-03 15:28:24,585 [INFO] CAPTCHA Solved in-code: '12 - 12' = 0
+2026-11-03 15:28:25,784 [INFO] Login button disabled; pressing Enter on CAPTCHA to trigger state update...
+2026-11-03 15:28:26,909 [INFO] Clicking Login button...
+2026-11-03 15:28:27,034 [INFO] Login button clicked.
+2026-11-03 15:28:39,052 [WARNING] Login attempt 5 failed: . Retrying in-code...
+2026-11-03 15:28:40,564 [ERROR] Error in Phase 1 (AI Dashboard Login): Authentication failed after 5 automated attempts: 
+2026-11-03 15:28:40,792 [INFO] Captured error screenshot: screenshots\phase_1_ai_login_failed_20261103_152840.png
+2026-11-03 15:28:40,792 [ERROR] Step 1 (AI DASHBOARD LOGIN) failed. Aborting further execution.
+2026-11-03 15:28:40,793 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: FAILED
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 15:27:04
+Execution End Time:   2026-11-03 15:28:40
+Total Duration:       96.71 seconds
+Log File:             logs\automation_run_2026-11-03_152704.log
+========================================================
+
+2026-11-03 15:28:40,794 [ERROR] FAILURE CAUSE: Phase 1 Login Failed: Authentication failed after 5 automated attempts: 

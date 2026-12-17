@@ -225,3 +225,52 @@ python build_faiss_index.py
 ## 🔒 Security Best Practices
 - Keep your production database passwords and `GROQ_API_KEY` in environment variables.
 - Large datasets (`.csv`, `.zip`, `.parquet`) are excluded via `.gitignore` to prevent repository bloat and ensure sensitive operational records remain protected.
+
+---
+
+## 🤖 End-to-End Dynamic Scheduling Automation (`tgsrtc_automation_agent.py`)
+
+### Business Date Semantics (`Asia/Kolkata`)
+- **Today**: current Indian calendar date (`IST`).
+- **Yesterday**: `Today - 1 day` (maximum allowed operational `Upload Date`).
+- **Upload Date (`T`)**: earliest pending/incomplete operational date.
+- **Expected Prediction Date & Schedule Date**: `Upload Date + 1 day` (`T + 1`, reconciled across `demand_prediction.py` and `model/xgb_v1/config.yaml` with `forecast.horizon: 1`).
+- Future operational dates (`> Yesterday IST`) are strictly rejected.
+
+### CLI Execution Modes
+```bash
+# 1. Default automatic catch-up mode (processes all pending dates sequentially up to yesterday IST)
+HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py
+
+# 2. Specific date recovery mode
+/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --date 2026-11-26
+
+# 3. Date range recovery mode
+/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --from-date 2026-11-26 --to-date 2026-12-01
+
+# 4. Verification-only mode (checks SQL, Gold, Predictions, Schedules & Dashboards without modifying data)
+/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --verify-only
+
+# 5. Dry-run mode (identifies pending dates & planned operations without modifying anything)
+/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --dry-run
+```
+
+### Rocky Linux 8.10 Deployment & Crontab Setup
+1. Copy `.env.example` to `.env` in `/home/git/server/` and populate production credentials and paths (`INBOUND_FOLDER=/home/git/server/dynamic_scheduling_master/data/inbound_daily`, `HEADLESS=true`, etc.).
+2. Install Python dependencies and Playwright Chromium system libraries:
+   ```bash
+   cd /home/git/server
+   /usr/bin/python3 -m pip install -r requirements.txt
+   /usr/bin/python3 -m playwright install chromium
+   sudo /usr/bin/python3 -m playwright install-deps chromium
+   ```
+3. Verify the Python interpreter, Playwright launch, and dry-run detection:
+   ```bash
+   HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --dry-run
+   ```
+4. Configure crontab (every 15 minutes; `fcntl.flock` prevents overlapping runs):
+   ```cron
+   */15 * * * * cd /home/git/server && HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py >> /home/git/server/logs/cron_automation.log 2>&1
+   ```
+   *(Review and install manually via `crontab -e` — do not modify production crontab blindly.)*
+

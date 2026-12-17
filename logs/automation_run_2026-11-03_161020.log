@@ -1,0 +1,168 @@
+2026-11-03 16:10:20,456 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 16:10:21,394 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-03 16:10:21,395 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-03 16:10:21,395 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-03 16:10:21,395 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-03 16:10:28,372 [INFO] Entered User ID: JN@AI
+2026-11-03 16:10:30,278 [INFO] Entered Password.
+2026-11-03 16:10:31,536 [INFO] CAPTCHA Solved in-code: '1 + 8' = 9
+2026-11-03 16:10:33,179 [INFO] Entered and committed CAPTCHA: 9
+2026-11-03 16:10:33,192 [INFO] Clicking Login button...
+2026-11-03 16:10:33,993 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-03 16:10:34,154 [INFO] Selecting 'Dynamic Scheduling' screen from dropdown...
+2026-11-03 16:10:38,542 [INFO] Identified Schedule Date from system schedule directory: 2026-10-04
+2026-11-03 16:10:38,545 [INFO] Successfully identified & validated Schedule Date: 2026-10-04
+2026-11-03 16:10:38,545 [INFO] Schedule Date:          2026-10-04
+2026-11-03 16:10:38,545 [INFO] Calculated Upload Date: 2026-10-03
+2026-11-03 16:10:38,545 [INFO] From Date:              2026-10-03
+2026-11-03 16:10:38,545 [INFO] To Date:                2026-10-03
+2026-11-03 16:10:40,181 [INFO] Logged out of JN Depot session; ready for subsequent steps.
+2026-11-03 16:10:40,182 [INFO] 
+--- Starting Step 2: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 16:10:40,182 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 16:10:40,216 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 16:10:48,439 [INFO] TGSRTC Info Portal login authenticated successfully.
+2026-11-03 16:10:48,439 [INFO] 
+--- Starting Step 3: NAVIGATE TO AI TEAM DATA (TGSRTC INFO) ---
+2026-11-03 16:10:48,440 [INFO] === PHASE 5: NAVIGATE TO AI TEAM DATA ===
+2026-11-03 16:10:48,440 [INFO] Direct report endpoints active for TGSRTC Info Portal:
+2026-11-03 16:10:48,440 [INFO]   - Old Year Passengers: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 16:10:48,440 [INFO]   - Service Data:        https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 16:10:48,440 [INFO] 
+--- Starting Step 4: DOWNLOAD OLD YEAR PASSENGERS CSV ---
+2026-11-03 16:10:48,441 [INFO] === PHASE 6: DOWNLOAD OLD YEAR PASSENGERS CSV ===
+2026-11-03 16:10:48,441 [INFO] Opening Old Year Passengers report directly: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 16:10:50,620 [INFO] Setting From Date & To Date = 2026-10-03
+2026-11-03 16:11:07,826 [INFO] Direct download did not trigger on submit, checking page for CSV/Export button...
+2026-11-03 16:11:12,287 [INFO] Report downloaded via CSV Export button: downloads\OLD_YEAR_PASSENGERS.csv
+2026-11-03 16:11:12,298 [INFO] Verified OLD_YEAR_PASSENGERS.csv (Rows: 98, Size: 15763 bytes)
+2026-11-03 16:11:12,298 [INFO] 
+--- Starting Step 5: DOWNLOAD SERVICE DATA EXCEL ---
+2026-11-03 16:11:12,299 [INFO] === PHASE 7: DOWNLOAD SERVICE DATA EXCEL ===
+2026-11-03 16:11:12,299 [INFO] Opening Service Data report directly: https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 16:11:14,615 [INFO] Setting From Date & To Date = 2026-10-03
+2026-11-03 16:11:31,824 [INFO] Direct download did not trigger on run, checking page for Excel Export button...
+2026-11-03 16:11:36,955 [INFO] Service Data downloaded via Excel Export button: downloads\SERVICE_DATA.xlsx
+2026-11-03 16:11:38,176 [INFO] Verified SERVICE_DATA.xlsx (Rows: 10856, Size: 3229371 bytes)
+2026-11-03 16:11:38,176 [INFO] 
+--- Starting Step 6: VALIDATE REPORT DATES ---
+2026-11-03 16:11:38,176 [INFO] === PHASE 8: REPORT DATE VALIDATION ===
+2026-11-03 16:11:38,177 [INFO] Target upload date for validation: 2026-10-03
+2026-11-03 16:11:38,185 [INFO] Task 1 (Old Year Passengers) unique dates in file: <ArrowStringArray>
+['2026-10-03']
+Length: 1, dtype: str
+2026-11-03 16:11:39,417 [INFO] Task 2 (Service Data) unique dates in file: <ArrowStringArray>
+['2026-10-03']
+Length: 1, dtype: str
+2026-11-03 16:11:39,418 [INFO] Report date validation PASSED. Both reports correspond to target upload date.
+2026-11-03 16:11:39,418 [INFO] 
+--- Starting Step 7: AI DASHBOARD ADMIN UPLOAD & TRANSFORM ---
+2026-11-03 16:11:39,418 [INFO] === PHASE 9: AI DASHBOARD FILE UPLOAD & RUN TRANSFORMATION ===
+2026-11-03 16:11:40,434 [INFO] Authenticating to AI Dashboard as 'admin'...
+2026-11-03 16:11:45,269 [INFO] Entered User ID: admin
+2026-11-03 16:11:47,343 [INFO] Entered Password.
+2026-11-03 16:11:48,589 [INFO] CAPTCHA Solved in-code: '9 - 2' = 7
+2026-11-03 16:11:50,254 [INFO] Entered and committed CAPTCHA: 7
+2026-11-03 16:11:50,266 [INFO] Clicking Login button...
+2026-11-03 16:11:51,051 [INFO] AI Dashboard login verified for 'admin'.
+2026-11-03 16:11:55,497 [INFO] Locating file uploaders on AI Dashboard...
+2026-11-03 16:11:55,501 [INFO] Uploading File 1: downloads\SERVICE_DATA.xlsx...
+2026-11-03 16:11:57,635 [INFO] Uploading File 2: downloads\OLD_YEAR_PASSENGERS.csv...
+2026-11-03 16:11:59,770 [INFO] Clicking 'Run Transformation' button...
+2026-11-03 16:11:59,911 [INFO] Waiting for transformation pipeline to complete...
+2026-11-03 16:12:08,992 [INFO] Transformation completed successfully.
+2026-11-03 16:12:08,993 [INFO] 
+--- Starting Step 8: FILE MANAGEMENT (INBOUND) ---
+2026-11-03 16:12:08,993 [INFO] === PHASE 10: POST-TRANSFORMATION FILE MANAGEMENT ===
+2026-11-03 16:12:08,997 [INFO] Clicking 'Move to Inbound Folder' button #1 in dashboard UI...
+2026-11-03 16:12:10,643 [INFO] Clicking 'Move to Inbound Folder' button #2 in dashboard UI...
+2026-11-03 16:12:40,764 [ERROR] Error in Phase 10 (Post-Transformation File Management): Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('Move to Inbound Folder')").nth(1)
+    - locator resolved to <button aria-label="" kind="secondary" data-testid="stBaseButton-secondary" class="st-emotion-cache-en1taq ewrlt5x2">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+2026-11-03 16:12:40,919 [INFO] Captured error screenshot: screenshots\phase_10_file_management_failed_20261103_161240.png
+2026-11-03 16:12:40,919 [ERROR] Step 8 (FILE MANAGEMENT (INBOUND)) failed. Aborting further execution.
+2026-11-03 16:12:40,920 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-10-04
+Upload Date:   2026-10-03
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: SUCCESS
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: SUCCESS
+Service Data Excel:      SUCCESS
+
+DATE VALIDATION:
+Task 1 Date: 2026-10-03
+Task 2 Date: 2026-10-03
+Date Match:  SUCCESS
+
+FILE UPLOAD:
+Excel Upload: SUCCESS
+CSV Upload:   SUCCESS
+
+TRANSFORMATION:
+Run Transformation: SUCCESS
+
+FILE MANAGEMENT:
+OPS Daily Service Master: FAILED
+OPSDaily:                 FAILED
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 16:10:20
+Execution End Time:   2026-11-03 16:12:40
+Total Duration:       140.46 seconds
+Log File:             logs\automation_run_2026-11-03_161020.log
+========================================================
+
+2026-11-03 16:12:40,921 [ERROR] FAILURE CAUSE: Phase 10 Failed: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('Move to Inbound Folder')").nth(1)
+    - locator resolved to <button aria-label="" kind="secondary" data-testid="stBaseButton-secondary" class="st-emotion-cache-en1taq ewrlt5x2">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+

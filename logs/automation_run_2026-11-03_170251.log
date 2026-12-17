@@ -1,0 +1,93 @@
+2026-11-03 17:02:51,422 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 17:02:52,440 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-03 17:02:52,440 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-03 17:02:52,440 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-03 17:02:52,440 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-03 17:03:00,700 [INFO] Entered User ID: JN@AI
+2026-11-03 17:03:02,564 [INFO] Entered Password.
+2026-11-03 17:03:03,870 [INFO] CAPTCHA Solved in-code: '9 + 1' = 10
+2026-11-03 17:03:05,572 [INFO] Entered and committed CAPTCHA: 10
+2026-11-03 17:03:05,588 [INFO] Clicking Login button...
+2026-11-03 17:03:06,481 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-03 17:03:06,672 [INFO] Selecting 'Dynamic Scheduling' screen from dropdown...
+2026-11-03 17:03:11,110 [INFO] Identified Schedule Date from system schedule directory: 2026-11-04
+2026-11-03 17:03:11,112 [INFO] Successfully identified & validated Schedule Date: 2026-11-04
+2026-11-03 17:03:11,113 [INFO] Schedule Date:          2026-11-04
+2026-11-03 17:03:11,113 [INFO] Calculated Upload Date: 2026-11-03
+2026-11-03 17:03:11,113 [INFO] From Date:              2026-11-03
+2026-11-03 17:03:11,113 [INFO] To Date:                2026-11-03
+2026-11-03 17:03:12,766 [INFO] Logged out of JN Depot session; ready for subsequent steps.
+2026-11-03 17:03:12,767 [INFO] 
+--- Starting Step 2: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 17:03:12,767 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 17:03:12,800 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 17:03:17,484 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-11-04
+Upload Date:   2026-11-03
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: 2026-11-03
+Task 2 Date: 2026-11-03
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 17:02:51
+Execution End Time:   2026-11-03 17:03:17
+Total Duration:       26.06 seconds
+Log File:             logs\automation_run_2026-11-03_170251.log
+========================================================
+
+2026-11-03 17:26:52,630 [ERROR] Task exception was never retrieved
+future: <Task finished name='Task-121' coro=<Page.wait_for_load_state() done, defined at C:\Users\prady\AppData\Roaming\Python\Python313\site-packages\playwright\_impl\_page.py:575> exception=TimeoutError('Timeout 60000ms exceeded.\n=========================== logs ===========================\n"load" event fired\n============================================================')>
+Traceback (most recent call last):
+  File "C:\Users\prady\AppData\Roaming\Python\Python313\site-packages\playwright\_impl\_page.py", line 580, in wait_for_load_state
+    return await self._main_frame.wait_for_load_state(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prady\AppData\Roaming\Python\Python313\site-packages\playwright\_impl\_frame.py", line 298, in wait_for_load_state
+    return await self._wait_for_load_state_impl(state, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prady\AppData\Roaming\Python\Python313\site-packages\playwright\_impl\_frame.py", line 326, in _wait_for_load_state_impl
+    await waiter.result()
+playwright._impl._errors.TimeoutError: Timeout 60000ms exceeded.
+=========================== logs ===========================
+"load" event fired
+============================================================
+2026-11-03 17:26:52,631 [ERROR] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed

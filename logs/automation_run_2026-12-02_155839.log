@@ -1,0 +1,8 @@
+2026-12-02 15:58:39,430 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:58:39,430 [INFO] Requested upload date: 2026-10-09
+2026-12-02 15:58:39,446 [INFO] [Report 1] file=OLD_YEAR_PASSENGERS.csv, requested=2026-10-09, detected_dates=['2026-10-09'], rows=98, invalid_dates=0
+2026-12-02 15:58:44,635 [INFO] [Report 2] file=SERVICE_DATA.xlsx, requested=2026-10-09, detected_dates=['2026-10-09'], rows=9904, invalid_dates=0
+2026-12-02 15:58:49,057 [INFO] [transform_day_service] Input rows=9904, columns=['SL', 'Date', 'Zone', 'Region', 'Depot', 'Dpt Code', 'Ser No', 'Ser Type', 'Long Type', 'Route', 'Day Schedule', 'Sch R Kms', 'OPD Kms', 'Can Kms', 'Engs', 'EPK', 'Occupancy', 'BF', 'Seat Cap']
+2026-12-02 15:58:50,178 [INFO] [transform_day_service] Completed: rows_after_load=9904, filtered_out=0, matched_depots=98, trips_calc=9068, dups=106, rows_final=9811
+2026-12-02 15:58:50,190 [INFO] [transform_service_wise] Input rows=98, columns=['SL. NO', 'Zone', 'Region', 'Depot', 'RPT_DATE', 'Day', 'Tidhi', 'Coach Earnings (A)', 'BUS PASS AMT.(B)', 'Net Earn.(A+B)', 'Total Cess(C)', 'Gross Amount (A+B+C)', 'OPD_KMS', 'Psng_Total', 'Psng_MHL', 'Psng_Fare Paid', 'EPK_Total', 'EPK_MHL', 'EPK_Fare Paid', 'OR_Total', 'OR_MHL', 'OR_Fare Paid']
+2026-12-02 15:58:50,207 [INFO] [transform_service_wise] Completed: rows_after_load=98, filtered_out=0, matched_depots=98, removed_dups=0, rows_final=98

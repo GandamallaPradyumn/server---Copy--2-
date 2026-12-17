@@ -18,7 +18,7 @@ import re
 from datetime import datetime, date, timedelta
 import json
 import warnings
-from typing import Optional
+from typing import Any, Optional
 from urllib.parse import quote_plus
 import mysql.connector
 from mysql.connector import errorcode
@@ -403,8 +403,10 @@ PREDICTIONS_COLUMNS = [
 
 
 def atomic_write_csv(df: pd.DataFrame, path: Path) -> None:
+    import os
     import time
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     df.to_csv(tmp, index=False)
     for attempt in range(5):
         try:
@@ -412,15 +414,16 @@ def atomic_write_csv(df: pd.DataFrame, path: Path) -> None:
             return
         except PermissionError:
             time.sleep(0.2)
-    try:
-        df.to_csv(path, index=False)
-    except Exception:
-        pass
+    df.to_csv(path, index=False)
+    if tmp.exists():
+        tmp.unlink(missing_ok=True)
 
 
 def atomic_write_parquet(df: pd.DataFrame, path: Path) -> None:
+    import os
     import time
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     df.to_parquet(tmp, engine="pyarrow", index=False)
     for attempt in range(5):
         try:
@@ -428,10 +431,9 @@ def atomic_write_parquet(df: pd.DataFrame, path: Path) -> None:
             return
         except PermissionError:
             time.sleep(0.2)
-    try:
-        df.to_parquet(path, engine="pyarrow", index=False)
-    except Exception:
-        pass
+    df.to_parquet(path, engine="pyarrow", index=False)
+    if tmp.exists():
+        tmp.unlink(missing_ok=True)
 
 
 def file_sha256(path: Path) -> str:
@@ -472,9 +474,13 @@ def validate_filename_format(filepath: Path) -> tuple[bool, str, Optional[str]]:
 
 
 def validate_not_future_date(data_date: date) -> tuple[bool, Optional[str]]:
-    today = date.today()
+    try:
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    except Exception:
+        today = date.today()
     if data_date > today:
-        return False, f"Future date not allowed: {data_date} (today is {today})"
+        return False, f"Future date not allowed: {data_date} (today IST is {today})"
     return True, None
 
 
@@ -593,8 +599,14 @@ def read_inbound_csv(inbound_path: Path) -> pd.DataFrame:
 
 
 def coerce_depot_types(df: pd.DataFrame) -> pd.DataFrame:
+    from .transformer import parse_report_dates
     df = df.copy()
-    df["date"] = pd.to_datetime(df["date"], format="mixed", errors="raise")
+    raw_dates = df["date"].copy()
+    parsed = parse_report_dates(raw_dates)
+    if parsed.isna().any() and raw_dates.notna().any():
+        bad_vals = raw_dates[parsed.isna()].head(5).tolist()
+        raise ValueError(f"Unparseable dates in depot inbound: {bad_vals}")
+    df["date"] = parsed
     df["depot"] = df["depot"].astype("string").str.strip()
     for col in ["passengers_per_day", "actual_kms", "occupancy_ratio"]:
         if col in df.columns:
@@ -760,8 +772,14 @@ def _safe_float(val) -> Optional[float]:
 
 
 def coerce_service_types(df: pd.DataFrame) -> pd.DataFrame:
+    from .transformer import parse_report_dates
     df = df.copy()
-    df["date"] = pd.to_datetime(df["date"], format="mixed", errors="raise")
+    raw_dates = df["date"].copy()
+    parsed = parse_report_dates(raw_dates)
+    if parsed.isna().any() and raw_dates.notna().any():
+        bad_vals = raw_dates[parsed.isna()].head(5).tolist()
+        raise ValueError(f"Unparseable dates in service inbound: {bad_vals}")
+    df["date"] = parsed
     df["depot"] = df["depot"].astype("string").str.strip()
     df["service_number"] = df["service_number"].astype("string").str.strip()
     for col in ["actual_kms", "actual_trips", "seat_kms", "passenger_kms", "occupancy_ratio", "revenue"]:
@@ -775,6 +793,9 @@ def validate_service_inbound(df: pd.DataFrame) -> list[str]:
     missing = [c for c in SERVICE_INBOUND_COLUMNS if c not in df.columns]
     if missing:
         errors.append(f"Missing required columns: {missing}")
+        return errors
+    if len(df) == 0:
+        errors.append("File contains 0 rows.")
         return errors
     if df["depot"].isna().any():
         errors.append("Null depot found.")
@@ -1103,7 +1124,7 @@ def save_predictions_file(df: pd.DataFrame, file_path: Path) -> None:
     for col in ["run_date", "prediction_date"]:
         if col in df.columns:
             df[col] = pd.to_datetime(df[col])
-    df.to_parquet(file_path, index=False)
+    atomic_write_parquet(df, file_path)
 
 
 def update_predictions_with_actuals(
@@ -1474,3 +1495,160 @@ def run_daily_pipeline(
             results["errors"].append(f"Predictions update failed: {e}")
 
     return results
+
+
+# ---------------------------------------------------------------------------
+# Verification helpers (SQL + Gold)
+# ---------------------------------------------------------------------------
+
+
+def verify_date_in_mysql(
+    target_date: date,
+    expected_depots: Optional[set[str]] = None,
+) -> dict[str, Any]:
+    """Verify ops_daily_raw and ops_daily_service_raw for exact target_date."""
+    if expected_depots is None:
+        expected_depots = set(ALLOWED_DEPOTS)
+
+    date_iso = target_date.isoformat()
+    report: dict[str, Any] = {
+        "date": date_iso,
+        "ok": False,
+        "daily_rows": 0,
+        "daily_depots": [],
+        "daily_missing_depots": [],
+        "daily_unexpected_depots": [],
+        "daily_duplicates": 0,
+        "service_rows": 0,
+        "service_depots": [],
+        "service_missing_depots": [],
+        "service_unexpected_depots": [],
+        "service_duplicates": 0,
+        "errors": [],
+    }
+
+    conn = get_db_connection()
+    try:
+        cur = conn.cursor()
+
+        cur.execute(
+            f"SELECT depot, COUNT(*) FROM `{RAW_DEPOT_TABLE}` WHERE date = %s GROUP BY depot",
+            (date_iso,),
+        )
+        daily_counts = cur.fetchall()
+        report["daily_rows"] = int(sum(r[1] for r in daily_counts))
+        report["daily_duplicates"] = int(sum(max(0, r[1] - 1) for r in daily_counts))
+        daily_depots = {str(r[0]).strip().upper() for r in daily_counts if r[0]}
+        report["daily_depots"] = sorted(daily_depots)
+        report["daily_missing_depots"] = sorted(expected_depots - daily_depots)
+        report["daily_unexpected_depots"] = sorted(daily_depots - expected_depots)
+
+        cur.execute(
+            f"SELECT depot, COUNT(*) FROM `{RAW_SERVICE_TABLE}` WHERE date = %s GROUP BY depot",
+            (date_iso,),
+        )
+        svc_counts = cur.fetchall()
+        report["service_rows"] = int(sum(r[1] for r in svc_counts))
+        svc_depots = {str(r[0]).strip().upper() for r in svc_counts if r[0]}
+        report["service_depots"] = sorted(svc_depots)
+        report["service_missing_depots"] = sorted(expected_depots - svc_depots)
+        report["service_unexpected_depots"] = sorted(svc_depots - expected_depots)
+
+        cur.execute(
+            f"SELECT COUNT(*) FROM ("
+            f"  SELECT depot, date, service_number FROM `{RAW_SERVICE_TABLE}` "
+            f"  WHERE date = %s GROUP BY depot, date, service_number HAVING COUNT(*) > 1"
+            f") dup",
+            (date_iso,),
+        )
+        report["service_duplicates"] = int(cur.fetchone()[0])
+        cur.close()
+    finally:
+        conn.close()
+
+    if report["daily_rows"] == 0:
+        report["errors"].append(f"{RAW_DEPOT_TABLE} has 0 rows for {date_iso}.")
+    if report["service_rows"] == 0:
+        report["errors"].append(f"{RAW_SERVICE_TABLE} has 0 rows for {date_iso}.")
+    if report["daily_missing_depots"]:
+        report["errors"].append(
+            f"{RAW_DEPOT_TABLE} missing {len(report['daily_missing_depots'])} depots for {date_iso}: "
+            f"{report['daily_missing_depots'][:10]}"
+        )
+    if report["service_missing_depots"]:
+        report["errors"].append(
+            f"{RAW_SERVICE_TABLE} missing {len(report['service_missing_depots'])} depots for {date_iso}: "
+            f"{report['service_missing_depots'][:10]}"
+        )
+    if report["daily_duplicates"] > 0:
+        report["errors"].append(f"{RAW_DEPOT_TABLE} has duplicate PKs for {date_iso}.")
+    if report["service_duplicates"] > 0:
+        report["errors"].append(f"{RAW_SERVICE_TABLE} has duplicate PKs for {date_iso}.")
+
+    report["ok"] = len(report["errors"]) == 0
+    return report
+
+
+def verify_date_in_gold(
+    target_date: date,
+    expected_depots: Optional[set[str]] = None,
+    gold_depot_path: Path = GOLD_MASTER_PARQ,
+    gold_service_path: Path = GOLD_SERVICE_PARQ,
+) -> dict[str, Any]:
+    """Verify ops_daily_gold.parquet and ops_daily_service_gold.parquet contents for target_date."""
+    if expected_depots is None:
+        expected_depots = set(ALLOWED_DEPOTS)
+
+    date_iso = target_date.isoformat()
+    report: dict[str, Any] = {
+        "date": date_iso,
+        "ok": False,
+        "gold_depot_rows": 0,
+        "gold_depot_count": 0,
+        "gold_depot_missing": [],
+        "gold_service_rows": 0,
+        "gold_service_depot_count": 0,
+        "gold_service_missing": [],
+        "errors": [],
+    }
+
+    if not gold_depot_path.exists() or gold_depot_path.stat().st_size == 0:
+        report["errors"].append(f"Missing or empty {gold_depot_path}")
+    else:
+        gdf = pd.read_parquet(gold_depot_path)
+        gdf["_d"] = pd.to_datetime(gdf["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+        sub = gdf[gdf["_d"] == date_iso]
+        report["gold_depot_rows"] = len(sub)
+        depots = {str(d).strip().upper() for d in sub["depot"].dropna().unique()}
+        report["gold_depot_count"] = len(depots)
+        report["gold_depot_missing"] = sorted(expected_depots - depots)
+        if len(sub) == 0:
+            report["errors"].append(f"ops_daily_gold.parquet has 0 rows for {date_iso}.")
+        elif report["gold_depot_missing"]:
+            report["errors"].append(
+                f"ops_daily_gold.parquet missing {len(report['gold_depot_missing'])} depots for {date_iso}: "
+                f"{report['gold_depot_missing'][:10]}"
+            )
+        if len(sub) > 0 and sub["passenger_kms"].isna().all():
+            report["errors"].append(f"ops_daily_gold.parquet has all-null passenger_kms for {date_iso}.")
+
+    if not gold_service_path.exists() or gold_service_path.stat().st_size == 0:
+        report["errors"].append(f"Missing or empty {gold_service_path}")
+    else:
+        sgdf = pd.read_parquet(gold_service_path, columns=["depot", "date", "service_number", "actual_kms"])
+        sgdf["_d"] = pd.to_datetime(sgdf["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+        ssub = sgdf[sgdf["_d"] == date_iso]
+        report["gold_service_rows"] = len(ssub)
+        sdepots = {str(d).strip().upper() for d in ssub["depot"].dropna().unique()}
+        report["gold_service_depot_count"] = len(sdepots)
+        report["gold_service_missing"] = sorted(expected_depots - sdepots)
+        if len(ssub) == 0:
+            report["errors"].append(f"ops_daily_service_gold.parquet has 0 rows for {date_iso}.")
+        elif report["gold_service_missing"]:
+            report["errors"].append(
+                f"ops_daily_service_gold.parquet missing {len(report['gold_service_missing'])} depots for {date_iso}: "
+                f"{report['gold_service_missing'][:10]}"
+            )
+
+    report["ok"] = len(report["errors"]) == 0
+    return report

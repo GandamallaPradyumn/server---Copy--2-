@@ -1232,6 +1232,7 @@ def run_all_depots(
 def run_supply_scheduling(
     target_date: date | None = None,
     engine: str = "epk",
+    require_predictions: bool = False,
 ) -> dict:
     """
     Run supply scheduling for all depots.
@@ -1243,6 +1244,9 @@ def run_supply_scheduling(
     engine : str
         ``"epk"`` (default) for the EPK/OR-based decision engine,
         ``"delta_kms"`` for the original trip-change engine.
+    require_predictions : bool
+        If True, raise ValueError instead of falling back to historical averages
+        when predictions for *target_date* are missing.
 
     Returns dict with target_date, summaries (per-depot), output_dir.
     """
@@ -1271,6 +1275,10 @@ def run_supply_scheduling(
     )
 
     if not depot_predictions:
+        if require_predictions:
+            raise ValueError(
+                f"No predictions found in {PREDICTIONS_FILE} for target_date={target_date}"
+            )
         # Fallback to historical averages
         all_depots = service_master["depot"].unique().tolist()
         if "passenger_kms" in daily_ops.columns:
@@ -1313,10 +1321,14 @@ def run_supply_scheduling(
             depot_target_or_map=depot_target_or_map,
         )
 
+    expected_depots = sorted(depot_predictions.keys())
+    failed_depots = sorted(set(expected_depots) - set(all_summaries.keys()))
+
     return {
         "target_date": str(target_date),
         "engine": engine,
         "summaries": all_summaries,
         "output_dir": str(OUTPUT_DIR / target_date.strftime("%Y-%m-%d")),
         "depots_processed": len(all_summaries),
+        "failed_depots": failed_depots,
     }

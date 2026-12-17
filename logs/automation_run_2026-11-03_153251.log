@@ -1,0 +1,79 @@
+2026-11-03 15:32:51,514 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 15:32:53,061 [INFO] 
+--- Starting Step 1: AI DASHBOARD LOGIN ---
+2026-11-03 15:32:53,061 [INFO] === PHASE 1: AI DASHBOARD LOGIN ===
+2026-11-03 15:32:53,061 [INFO] Navigating to AI Dashboard: http://172.16.17.241:8501
+2026-11-03 15:33:01,392 [INFO] Entered and committed User ID: admin
+2026-11-03 15:33:03,458 [INFO] Entered and committed Password explicitly between User ID and CAPTCHA.
+2026-11-03 15:33:03,458 [INFO] Solving CAPTCHA automatically in-code (Attempt 1/5)...
+2026-11-03 15:33:04,768 [INFO] CAPTCHA Solved in-code: '5 + 5' = 10
+2026-11-03 15:33:07,256 [INFO] Entered and committed CAPTCHA answer: 10
+2026-11-03 15:33:07,272 [INFO] Login button is enabled and ready.
+2026-11-03 15:33:07,272 [INFO] Clicking Login button...
+2026-11-03 15:33:07,397 [INFO] Login button clicked.
+2026-11-03 15:33:08,140 [INFO] AI Dashboard login verified successfully (CAPTCHA solved automatically in code and Login clicked).
+2026-11-03 15:33:08,141 [INFO] 
+--- Starting Step 2: IDENTIFY SCHEDULE DATE ---
+2026-11-03 15:33:08,141 [INFO] === PHASE 2: IDENTIFY SCHEDULE DATE ===
+2026-11-03 15:33:08,301 [INFO] Selecting 'DYNAMIC SCHEDULING' screen from dropdown...
+2026-11-03 15:33:39,113 [ERROR] Error in Phase 2 (Identify Schedule Date): Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("li[role='option']:has-text('Dynamic Scheduling')").first
+
+2026-11-03 15:33:39,285 [INFO] Captured error screenshot: screenshots\phase_2_schedule_date_failed_20261103_153339.png
+2026-11-03 15:33:39,285 [ERROR] Step 2 (IDENTIFY SCHEDULE DATE) failed. Aborting further execution.
+2026-11-03 15:33:39,286 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 15:32:51
+Execution End Time:   2026-11-03 15:33:39
+Total Duration:       47.77 seconds
+Log File:             logs\automation_run_2026-11-03_153251.log
+========================================================
+
+2026-11-03 15:33:39,287 [ERROR] FAILURE CAUSE: Phase 2 Failed: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("li[role='option']:has-text('Dynamic Scheduling')").first
+

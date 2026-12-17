@@ -1,0 +1,165 @@
+2026-11-03 17:48:46,155 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 17:48:47,049 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-03 17:48:47,049 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-03 17:48:47,049 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-03 17:48:47,049 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-03 17:48:54,130 [INFO] Entered User ID: JN@AI
+2026-11-03 17:48:56,012 [INFO] Entered Password.
+2026-11-03 17:48:57,273 [INFO] CAPTCHA Solved in-code: '9 - 3' = 6
+2026-11-03 17:48:58,932 [INFO] Entered and committed CAPTCHA: 6
+2026-11-03 17:48:58,946 [INFO] Clicking Login button...
+2026-11-03 17:48:59,720 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-03 17:48:59,854 [INFO] Selecting 'Dynamic Scheduling' screen from dropdown...
+2026-11-03 17:49:04,233 [INFO] Identified Schedule Date from system schedule directory: 2026-10-05
+2026-11-03 17:49:04,235 [INFO] Successfully identified & validated Schedule Date: 2026-10-05
+2026-11-03 17:49:04,235 [INFO] Schedule Date:          2026-10-05
+2026-11-03 17:49:04,235 [INFO] Calculated Upload Date: 2026-10-04
+2026-11-03 17:49:04,235 [INFO] From Date:              2026-10-04
+2026-11-03 17:49:04,235 [INFO] To Date:                2026-10-04
+2026-11-03 17:49:05,871 [INFO] Logged out of JN Depot session; ready for subsequent steps.
+2026-11-03 17:49:05,871 [INFO] 
+--- Starting Step 2: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 17:49:05,871 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 17:49:05,908 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 17:49:14,633 [INFO] TGSRTC Info Portal login authenticated successfully.
+2026-11-03 17:49:14,633 [INFO] 
+--- Starting Step 3: NAVIGATE TO AI TEAM DATA (TGSRTC INFO) ---
+2026-11-03 17:49:14,633 [INFO] === PHASE 5: NAVIGATE TO AI TEAM DATA ===
+2026-11-03 17:49:14,634 [INFO] Direct report endpoints active for TGSRTC Info Portal:
+2026-11-03 17:49:14,634 [INFO]   - Old Year Passengers: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 17:49:14,634 [INFO]   - Service Data:        https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 17:49:14,634 [INFO] 
+--- Starting Step 4: DOWNLOAD OLD YEAR PASSENGERS CSV ---
+2026-11-03 17:49:14,634 [INFO] === PHASE 6: DOWNLOAD OLD YEAR PASSENGERS CSV ===
+2026-11-03 17:49:14,635 [INFO] Opening Old Year Passengers report directly: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 17:49:16,917 [INFO] Setting From Date & To Date = 2026-10-04
+2026-11-03 17:49:34,132 [INFO] Direct download did not trigger on submit, checking page for CSV/Export button...
+2026-11-03 17:49:38,618 [INFO] Report downloaded via CSV Export button: downloads\OLD_YEAR_PASSENGERS.csv
+2026-11-03 17:49:38,628 [INFO] Verified OLD_YEAR_PASSENGERS.csv (Rows: 98, Size: 15293 bytes)
+2026-11-03 17:49:38,628 [INFO] 
+--- Starting Step 5: DOWNLOAD SERVICE DATA EXCEL ---
+2026-11-03 17:49:38,628 [INFO] === PHASE 7: DOWNLOAD SERVICE DATA EXCEL ===
+2026-11-03 17:49:38,628 [INFO] Opening Service Data report directly: https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 17:49:40,968 [INFO] Setting From Date & To Date = 2026-10-04
+2026-11-03 17:49:58,175 [INFO] Direct download did not trigger on run, checking page for Excel Export button...
+2026-11-03 17:50:02,866 [INFO] Service Data downloaded via Excel Export button: downloads\SERVICE_DATA.xlsx
+2026-11-03 17:50:04,026 [INFO] Verified SERVICE_DATA.xlsx (Rows: 10106, Size: 3003761 bytes)
+2026-11-03 17:50:04,026 [INFO] 
+--- Starting Step 6: VALIDATE REPORT DATES ---
+2026-11-03 17:50:04,027 [INFO] === PHASE 8: REPORT DATE VALIDATION ===
+2026-11-03 17:50:04,027 [INFO] Target upload date for validation: 2026-10-04
+2026-11-03 17:50:04,039 [INFO] Task 1 (Old Year Passengers) unique dates in file: <ArrowStringArray>
+['2026-10-04']
+Length: 1, dtype: str
+2026-11-03 17:50:05,287 [INFO] Task 2 (Service Data) unique dates in file: <ArrowStringArray>
+['2026-10-04']
+Length: 1, dtype: str
+2026-11-03 17:50:05,287 [INFO] Report date validation PASSED. Both reports correspond to target upload date.
+2026-11-03 17:50:05,288 [INFO] 
+--- Starting Step 7: AI DASHBOARD ADMIN UPLOAD & TRANSFORM ---
+2026-11-03 17:50:05,289 [INFO] === PHASE 9: AI DASHBOARD FILE UPLOAD & RUN TRANSFORMATION ===
+2026-11-03 17:50:06,310 [INFO] Authenticating to AI Dashboard as 'admin'...
+2026-11-03 17:50:11,137 [INFO] Entered User ID: admin
+2026-11-03 17:50:13,213 [INFO] Entered Password.
+2026-11-03 17:50:14,471 [INFO] CAPTCHA Solved in-code: '10 - 3' = 7
+2026-11-03 17:50:16,126 [INFO] Entered and committed CAPTCHA: 7
+2026-11-03 17:50:16,140 [INFO] Clicking Login button...
+2026-11-03 17:50:16,992 [INFO] AI Dashboard login verified for 'admin'.
+2026-11-03 17:50:21,439 [INFO] Locating file uploaders on AI Dashboard...
+2026-11-03 17:50:21,443 [INFO] Uploading File 1: downloads\SERVICE_DATA.xlsx...
+2026-11-03 17:50:23,569 [INFO] Uploading File 2: downloads\OLD_YEAR_PASSENGERS.csv...
+2026-11-03 17:50:25,703 [INFO] Clicking 'Run Transformation' button...
+2026-11-03 17:50:25,838 [INFO] Waiting for transformation pipeline to complete...
+2026-11-03 17:50:34,865 [INFO] Transformation completed successfully.
+2026-11-03 17:50:34,865 [INFO] 
+--- Starting Step 8: FILE MANAGEMENT (INBOUND) ---
+2026-11-03 17:50:34,866 [INFO] === PHASE 10: POST-TRANSFORMATION FILE MANAGEMENT ===
+2026-11-03 17:50:34,866 [INFO] Accessing Tab 1: 'Ops_Daily_Service_Master'...
+2026-11-03 17:50:34,878 [INFO] Clicking visible 'Move to Inbound Folder' for Ops_Daily_Service_Master...
+2026-11-03 17:50:37,184 [INFO] Accessing Tab 2: 'Ops_Daily'...
+2026-11-03 17:50:37,201 [INFO] Clicking visible 'Move to Inbound Folder' for Ops_Daily...
+2026-11-03 17:50:39,456 [INFO] Syncing transformed daily file to: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_2026-10-04.csv
+2026-11-03 17:50:39,471 [INFO] Transformed and formatted C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_2026-10-04.csv (98 rows)
+2026-11-03 17:50:39,471 [INFO] File 1 Confirmed: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_service_2026-10-04.csv (787172 bytes)
+2026-11-03 17:50:39,472 [INFO] File 2 Confirmed: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_2026-10-04.csv (4477 bytes)
+2026-11-03 17:50:39,472 [INFO] 
+--- Starting Step 9: DAILY OPERATIONS PIPELINE ---
+2026-11-03 17:50:39,472 [INFO] === PHASE 11: DAILY OPERATIONS PIPELINE ===
+2026-11-03 17:50:39,474 [INFO] Daily Operations Target Forecast Date: 2026-10-06 (Upload Date + 2 days)
+2026-11-03 17:50:41,268 [INFO] Executing PROCESS 1: Run Data Pipeline...
+2026-11-03 17:50:41,269 [INFO] Triggering Run Data Pipeline via UI button 'Run Data Pipeline'...
+2026-11-03 17:50:44,545 [INFO] 'Run Data Pipeline' processing in UI (spinner active, waiting up to 300s)...
+2026-11-03 17:51:29,065 [INFO] 'Run Data Pipeline' UI processing spinner finished.
+2026-11-03 17:52:17,088 [INFO] PROCESS 1: Data Pipeline verified successfully.
+2026-11-03 17:52:17,089 [INFO] Executing PROCESS 2: Run Demand Prediction (generating predictions for 2026-10-06)...
+2026-11-03 17:52:17,089 [INFO] Triggering Run Demand Prediction via UI button 'Run Demand Prediction'...
+2026-11-03 17:52:20,374 [INFO] 'Run Demand Prediction' processing in UI (spinner active, waiting up to 720s)...
+2026-11-03 17:54:45,533 [INFO] 'Run Demand Prediction' UI processing spinner finished.
+2026-11-03 17:55:33,613 [INFO] Confirmed 2026-10-06 present in daily_predictions.parquet.
+2026-11-03 17:55:33,613 [INFO] PROCESS 2: Demand Prediction verified successfully for forecast date 2026-10-06.
+2026-11-03 17:55:33,614 [INFO] Executing PROCESS 3: Run Supply Scheduling for 2026-10-06...
+2026-11-03 17:55:33,614 [INFO] Triggering Run Supply Scheduling via UI button 'Run Supply Scheduling'...
+2026-11-03 17:55:36,889 [INFO] 'Run Supply Scheduling' processing in UI (spinner active, waiting up to 300s)...
+2026-11-03 17:56:15,223 [INFO] 'Run Supply Scheduling' UI processing spinner finished.
+2026-11-03 17:57:03,318 [INFO] PROCESS 3: Supply Scheduling verified successfully for 2026-10-06.
+2026-11-03 17:57:03,318 [INFO] 
+--- Starting Step 10: FINAL VERIFICATION ---
+2026-11-03 17:57:03,318 [INFO] === PHASE 12: FINAL VERIFICATION ===
+2026-11-03 17:57:03,319 [INFO] Verifying final data processing for Upload Date: 2026-10-04, Schedule Date: 2026-10-05...
+2026-11-03 17:57:03,338 [INFO] Schedule date 2026-10-05 verified in daily_predictions.parquet!
+2026-11-03 17:57:03,339 [INFO] Schedule output directory exists for date 2026-10-05: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\output\dynamic_schedule\2026-10-05
+2026-11-03 17:57:03,339 [INFO] Date Verification check PASSED.
+2026-11-03 17:57:03,340 [INFO] Performing authorized JN credentials verification check...
+2026-11-03 17:57:03,340 [INFO] JN verification completed successfully for operator identity 'JN@AI'.
+2026-11-03 17:57:03,341 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-10-05
+Upload Date:   2026-10-04
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: SUCCESS
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: SUCCESS
+Service Data Excel:      SUCCESS
+
+DATE VALIDATION:
+Task 1 Date: 2026-10-04
+Task 2 Date: 2026-10-04
+Date Match:  SUCCESS
+
+FILE UPLOAD:
+Excel Upload: SUCCESS
+CSV Upload:   SUCCESS
+
+TRANSFORMATION:
+Run Transformation: SUCCESS
+
+FILE MANAGEMENT:
+OPS Daily Service Master: SUCCESS
+OPSDaily:                 SUCCESS
+
+DAILY OPERATIONS:
+Data Pipeline:     SUCCESS
+Demand Prediction: SUCCESS
+Supply Scheduling: SUCCESS
+
+FINAL VERIFICATION:
+Date Verification: SUCCESS
+JN Verification:   SUCCESS
+
+OVERALL STATUS: SUCCESS
+========================================================
+Execution Start Time: 2026-11-03 17:48:46
+Execution End Time:   2026-11-03 17:57:03
+Total Duration:       497.19 seconds
+Log File:             logs\automation_run_2026-11-03_174846.log
+========================================================
+

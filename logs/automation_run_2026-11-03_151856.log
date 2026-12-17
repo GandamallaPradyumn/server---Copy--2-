@@ -1,0 +1,98 @@
+2026-11-03 15:18:56,426 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 15:18:57,725 [INFO] 
+--- Starting Step 1: AI DASHBOARD LOGIN ---
+2026-11-03 15:18:57,726 [INFO] === PHASE 1: AI DASHBOARD LOGIN ===
+2026-11-03 15:18:57,726 [INFO] Navigating to AI Dashboard: http://172.16.17.241:8501
+2026-11-03 15:19:04,543 [INFO] Entered User ID: admin
+2026-11-03 15:19:05,942 [INFO] Entered Password explicitly between User ID and CAPTCHA.
+2026-11-03 15:19:06,951 [INFO] Solving CAPTCHA automatically in-code (Attempt 1/5)...
+2026-11-03 15:19:08,238 [INFO] CAPTCHA Solved in-code: '5 + 1' = 6
+2026-11-03 15:19:39,018 [ERROR] Error in Phase 1 (AI Dashboard Login): Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('Login')").first
+    - locator resolved to <button disabled aria-label="" kind="secondary" data-testid="stBaseButton-secondary" class="st-emotion-cache-en1taq ewrlt5x2">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+2026-11-03 15:19:39,272 [INFO] Captured error screenshot: screenshots\phase_1_ai_login_failed_20261103_151939.png
+2026-11-03 15:19:39,273 [ERROR] Step 1 (AI DASHBOARD LOGIN) failed. Aborting further execution.
+2026-11-03 15:19:39,273 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: FAILED
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 15:18:56
+Execution End Time:   2026-11-03 15:19:39
+Total Duration:       42.85 seconds
+Log File:             logs\automation_run_2026-11-03_151856.log
+========================================================
+
+2026-11-03 15:19:39,274 [ERROR] FAILURE CAUSE: Phase 1 Login Failed: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('Login')").first
+    - locator resolved to <button disabled aria-label="" kind="secondary" data-testid="stBaseButton-secondary" class="st-emotion-cache-en1taq ewrlt5x2">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+

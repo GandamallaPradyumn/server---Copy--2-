@@ -1,0 +1,124 @@
+2026-12-02 15:59:17,150 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,150 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,159 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,159 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,167 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,167 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,187 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,187 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,193 [INFO] [Report 1] file=p.csv, requested=2026-11-26, detected_dates=['2026-11-25'], rows=4, invalid_dates=0
+2026-12-02 15:59:17,204 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,204 [INFO] Requested upload date: 2026-12-01
+2026-12-02 15:59:17,209 [INFO] [Report 1] file=p.csv, requested=2026-12-01, detected_dates=['2026-12-01'], rows=4, invalid_dates=0
+2026-12-02 15:59:17,578 [INFO] [Report 2] file=s.xlsx, requested=2026-12-01, detected_dates=['2026-12-01'], rows=4, invalid_dates=0
+2026-12-02 15:59:17,588 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,588 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,601 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,602 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,607 [INFO] [Report 1] file=p.csv, requested=2026-11-26, detected_dates=['2026-11-26', '2026-11-27'], rows=4, invalid_dates=0
+2026-12-02 15:59:17,618 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,618 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,624 [INFO] [Report 1] file=p.csv, requested=2026-11-26, detected_dates=['2026-11-26'], rows=4, invalid_dates=1
+2026-12-02 15:59:17,636 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,636 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,645 [INFO] [Report 1] file=p.csv, requested=2026-11-26, detected_dates=['2026-11-26'], rows=3, invalid_dates=0
+2026-12-02 15:59:17,974 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:17,975 [INFO] Requested upload date: 2026-11-26
+2026-12-02 15:59:17,979 [INFO] [Report 1] file=p.csv, requested=2026-11-26, detected_dates=['2026-11-26'], rows=4, invalid_dates=0
+2026-12-02 15:59:17,993 [INFO] [Report 2] file=s.xlsx, requested=2026-11-26, detected_dates=['2026-11-26'], rows=4, invalid_dates=0
+2026-12-02 15:59:17,999 [WARNING] Admin UI transformation failed (use backend); executing approved backend transformer...
+2026-12-02 15:59:18,031 [INFO] [transform_day_service] Input rows=4, columns=['SL', 'Date', 'Zone', 'Region', 'Depot', 'Dpt Code', 'Ser No', 'Ser Type', 'Long Type', 'Route', 'Day Schedule', 'Sch R Kms', 'OPD Kms', 'Can Kms', 'Engs', 'EPK', 'Occupancy', 'BF', 'Seat Cap']
+2026-12-02 15:59:18,067 [INFO] [transform_day_service] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, trips_calc=1, dups=0, rows_final=4
+2026-12-02 15:59:18,070 [INFO] [transform_service_wise] Input rows=4, columns=['SL. NO', 'Zone', 'Region', 'Depot', 'RPT_DATE', 'Day', 'Tidhi', 'OPD_KMS', 'Psng_Total', 'OR_Total']
+2026-12-02 15:59:18,079 [INFO] [transform_service_wise] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, removed_dups=0, rows_final=4
+2026-12-02 15:59:18,108 [WARNING] [Data Pipeline] Attempt 1/3 failed: MySQL down. Retrying in 5s...
+2026-12-02 15:59:23,107 [WARNING] [Data Pipeline] Attempt 2/3 failed: MySQL down. Retrying in 10s...
+2026-12-02 15:59:33,180 [WARNING] Depot count discrepancy: configured EXPECTED_DEPOT_COUNT=98, authoritative depot_master.csv has 4 active depots. Enforcing authoritative master list (4 depots).
+2026-12-02 15:59:33,181 [INFO] 
+==================================================
+TGSRTC AI AUTOMATION STARTED
+==================================================
+Run ID: 3ef3d41f56e7
+Current Date (IST): 2026-12-02
+Last Completed Upload Date: N/A
+Pending Upload Dates: 2
+Maximum Upload Date: 2026-12-01
+Active Expected Depots: 4
+Log File: C:\Users\prady\OneDrive\Desktop\server\logs\automation_run_2026-12-02_155917.log
+
+2026-12-02 15:59:33,197 [WARNING] Depot count discrepancy: configured EXPECTED_DEPOT_COUNT=98, authoritative depot_master.csv has 4 active depots. Enforcing authoritative master list (4 depots).
+2026-12-02 15:59:33,198 [INFO] 
+==================================================
+TGSRTC AI AUTOMATION STARTED
+==================================================
+Run ID: 55ea8dbdee7e
+Current Date (IST): 2026-12-02
+Last Completed Upload Date: N/A
+Pending Upload Dates: 1
+Maximum Upload Date: 2026-12-01
+Active Expected Depots: 4
+Log File: C:\Users\prady\OneDrive\Desktop\server\logs\automation_run_2026-12-02_155917.log
+
+2026-12-02 15:59:33,199 [INFO] 
+==================================================
+FINAL AUTOMATION SUMMARY
+==================================================
+Pending Dates Initially: 1
+Successfully Completed: 1
+Failed Dates: 0
+Remaining Pending Dates: 0
+Latest Upload Date: 2026-12-01
+Latest Prediction Date: 2026-12-02
+Latest Schedule Date: 2026-12-02
+Overall Status: SUCCESS
+==================================================
+
+2026-12-02 15:59:33,229 [INFO] [transform_day_service] Input rows=4, columns=['SL', 'Date', 'Zone', 'Region', 'Depot', 'Dpt Code', 'Ser No', 'Ser Type', 'Long Type', 'Route', 'Day Schedule', 'Sch R Kms', 'OPD Kms', 'Can Kms', 'Engs', 'EPK', 'Occupancy', 'BF', 'Seat Cap']
+2026-12-02 15:59:33,259 [INFO] [transform_day_service] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, trips_calc=1, dups=0, rows_final=4
+2026-12-02 15:59:33,263 [INFO] [transform_service_wise] Input rows=4, columns=['SL. NO', 'Zone', 'Region', 'Depot', 'RPT_DATE', 'Day', 'Tidhi', 'OPD_KMS', 'Psng_Total', 'OR_Total']
+2026-12-02 15:59:33,272 [INFO] [transform_service_wise] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, removed_dups=0, rows_final=4
+2026-12-02 15:59:33,312 [WARNING] Depot count discrepancy: configured EXPECTED_DEPOT_COUNT=98, authoritative depot_master.csv has 4 active depots. Enforcing authoritative master list (4 depots).
+2026-12-02 15:59:33,320 [INFO] 
+==================================================
+TGSRTC AI AUTOMATION STARTED
+==================================================
+Run ID: a7e16abf8c37
+Current Date (IST): 2026-12-02
+Last Completed Upload Date: 2026-11-29
+Pending Upload Dates: 2
+Maximum Upload Date: 2026-12-01
+Active Expected Depots: 4
+Log File: C:\Users\prady\OneDrive\Desktop\server\logs\automation_run_2026-12-02_155917.log
+
+2026-12-02 15:59:33,335 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:33,335 [INFO] Requested upload date: 2026-11-30
+2026-12-02 15:59:33,341 [INFO] [Report 1] file=psng_2026-11-30.csv, requested=2026-11-30, detected_dates=['2026-11-30'], rows=4, invalid_dates=0
+2026-12-02 15:59:33,356 [INFO] [Report 2] file=svc_2026-11-30.xlsx, requested=2026-11-30, detected_dates=['2026-11-30'], rows=4, invalid_dates=0
+2026-12-02 15:59:33,360 [WARNING] Admin UI transformation failed (use backend); executing approved backend transformer...
+2026-12-02 15:59:33,375 [INFO] [transform_day_service] Input rows=4, columns=['SL', 'Date', 'Zone', 'Region', 'Depot', 'Dpt Code', 'Ser No', 'Ser Type', 'Long Type', 'Route', 'Day Schedule', 'Sch R Kms', 'OPD Kms', 'Can Kms', 'Engs', 'EPK', 'Occupancy', 'BF', 'Seat Cap']
+2026-12-02 15:59:33,404 [INFO] [transform_day_service] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, trips_calc=1, dups=0, rows_final=4
+2026-12-02 15:59:33,407 [INFO] [transform_service_wise] Input rows=4, columns=['SL. NO', 'Zone', 'Region', 'Depot', 'RPT_DATE', 'Day', 'Tidhi', 'OPD_KMS', 'Psng_Total', 'OR_Total']
+2026-12-02 15:59:33,414 [INFO] [transform_service_wise] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, removed_dups=0, rows_final=4
+2026-12-02 15:59:33,647 [INFO] === REPORT VALIDATION (STRICT) ===
+2026-12-02 15:59:33,647 [INFO] Requested upload date: 2026-12-01
+2026-12-02 15:59:33,652 [INFO] [Report 1] file=psng_2026-12-01.csv, requested=2026-12-01, detected_dates=['2026-12-01'], rows=4, invalid_dates=0
+2026-12-02 15:59:33,666 [INFO] [Report 2] file=svc_2026-12-01.xlsx, requested=2026-12-01, detected_dates=['2026-12-01'], rows=4, invalid_dates=0
+2026-12-02 15:59:33,671 [WARNING] Admin UI transformation failed (use backend); executing approved backend transformer...
+2026-12-02 15:59:33,684 [INFO] [transform_day_service] Input rows=4, columns=['SL', 'Date', 'Zone', 'Region', 'Depot', 'Dpt Code', 'Ser No', 'Ser Type', 'Long Type', 'Route', 'Day Schedule', 'Sch R Kms', 'OPD Kms', 'Can Kms', 'Engs', 'EPK', 'Occupancy', 'BF', 'Seat Cap']
+2026-12-02 15:59:33,708 [INFO] [transform_day_service] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, trips_calc=1, dups=0, rows_final=4
+2026-12-02 15:59:33,712 [INFO] [transform_service_wise] Input rows=4, columns=['SL. NO', 'Zone', 'Region', 'Depot', 'RPT_DATE', 'Day', 'Tidhi', 'OPD_KMS', 'Psng_Total', 'OR_Total']
+2026-12-02 15:59:33,719 [INFO] [transform_service_wise] Completed: rows_after_load=4, filtered_out=0, matched_depots=4, removed_dups=0, rows_final=4
+2026-12-02 15:59:33,974 [INFO] 
+==================================================
+FINAL AUTOMATION SUMMARY
+==================================================
+Pending Dates Initially: 2
+Successfully Completed: 2
+Failed Dates: 0
+Remaining Pending Dates: 0
+Latest Upload Date: 2026-12-01
+Latest Prediction Date: 2026-12-02
+Latest Schedule Date: 2026-12-02
+Overall Status: SUCCESS
+==================================================
+

@@ -1,0 +1,154 @@
+2026-11-03 17:27:00,473 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 17:27:01,302 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-03 17:27:01,303 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-03 17:27:01,303 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-03 17:27:01,303 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-03 17:27:08,349 [INFO] Entered User ID: JN@AI
+2026-11-03 17:27:10,237 [INFO] Entered Password.
+2026-11-03 17:27:11,495 [INFO] CAPTCHA Solved in-code: '11 - 7' = 4
+2026-11-03 17:27:13,142 [INFO] Entered and committed CAPTCHA: 4
+2026-11-03 17:27:13,156 [INFO] Clicking Login button...
+2026-11-03 17:27:14,018 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-03 17:27:14,303 [INFO] Selecting 'Dynamic Scheduling' screen from dropdown...
+2026-11-03 17:27:18,686 [INFO] Identified Schedule Date from system schedule directory: 2026-10-05
+2026-11-03 17:27:18,688 [INFO] Successfully identified & validated Schedule Date: 2026-10-05
+2026-11-03 17:27:18,688 [INFO] Schedule Date:          2026-10-05
+2026-11-03 17:27:18,688 [INFO] Calculated Upload Date: 2026-10-04
+2026-11-03 17:27:18,689 [INFO] From Date:              2026-10-04
+2026-11-03 17:27:18,689 [INFO] To Date:                2026-10-04
+2026-11-03 17:27:20,342 [INFO] Logged out of JN Depot session; ready for subsequent steps.
+2026-11-03 17:27:20,343 [INFO] 
+--- Starting Step 2: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 17:27:20,343 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 17:27:20,377 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 17:27:29,000 [INFO] TGSRTC Info Portal login authenticated successfully.
+2026-11-03 17:27:29,000 [INFO] 
+--- Starting Step 3: NAVIGATE TO AI TEAM DATA (TGSRTC INFO) ---
+2026-11-03 17:27:29,001 [INFO] === PHASE 5: NAVIGATE TO AI TEAM DATA ===
+2026-11-03 17:27:29,001 [INFO] Direct report endpoints active for TGSRTC Info Portal:
+2026-11-03 17:27:29,001 [INFO]   - Old Year Passengers: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 17:27:29,001 [INFO]   - Service Data:        https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 17:27:29,001 [INFO] 
+--- Starting Step 4: DOWNLOAD OLD YEAR PASSENGERS CSV ---
+2026-11-03 17:27:29,002 [INFO] === PHASE 6: DOWNLOAD OLD YEAR PASSENGERS CSV ===
+2026-11-03 17:27:29,002 [INFO] Opening Old Year Passengers report directly: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 17:27:31,692 [INFO] Setting From Date & To Date = 2026-10-04
+2026-11-03 17:27:48,904 [INFO] Direct download did not trigger on submit, checking page for CSV/Export button...
+2026-11-03 17:27:53,066 [INFO] Report downloaded via CSV Export button: downloads\OLD_YEAR_PASSENGERS.csv
+2026-11-03 17:27:53,074 [INFO] Verified OLD_YEAR_PASSENGERS.csv (Rows: 98, Size: 15293 bytes)
+2026-11-03 17:27:53,075 [INFO] 
+--- Starting Step 5: DOWNLOAD SERVICE DATA EXCEL ---
+2026-11-03 17:27:53,075 [INFO] === PHASE 7: DOWNLOAD SERVICE DATA EXCEL ===
+2026-11-03 17:27:53,075 [INFO] Opening Service Data report directly: https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 17:27:55,375 [INFO] Setting From Date & To Date = 2026-10-04
+2026-11-03 17:28:12,573 [INFO] Direct download did not trigger on run, checking page for Excel Export button...
+2026-11-03 17:28:17,395 [INFO] Service Data downloaded via Excel Export button: downloads\SERVICE_DATA.xlsx
+2026-11-03 17:28:18,628 [INFO] Verified SERVICE_DATA.xlsx (Rows: 10106, Size: 3003761 bytes)
+2026-11-03 17:28:18,628 [INFO] 
+--- Starting Step 6: VALIDATE REPORT DATES ---
+2026-11-03 17:28:18,629 [INFO] === PHASE 8: REPORT DATE VALIDATION ===
+2026-11-03 17:28:18,629 [INFO] Target upload date for validation: 2026-10-04
+2026-11-03 17:28:18,643 [INFO] Task 1 (Old Year Passengers) unique dates in file: <ArrowStringArray>
+['2026-10-04']
+Length: 1, dtype: str
+2026-11-03 17:28:19,824 [INFO] Task 2 (Service Data) unique dates in file: <ArrowStringArray>
+['2026-10-04']
+Length: 1, dtype: str
+2026-11-03 17:28:19,825 [INFO] Report date validation PASSED. Both reports correspond to target upload date.
+2026-11-03 17:28:19,825 [INFO] 
+--- Starting Step 7: AI DASHBOARD ADMIN UPLOAD & TRANSFORM ---
+2026-11-03 17:28:19,826 [INFO] === PHASE 9: AI DASHBOARD FILE UPLOAD & RUN TRANSFORMATION ===
+2026-11-03 17:28:20,847 [INFO] Authenticating to AI Dashboard as 'admin'...
+2026-11-03 17:28:25,870 [INFO] Entered User ID: admin
+2026-11-03 17:28:27,939 [INFO] Entered Password.
+2026-11-03 17:28:29,232 [INFO] CAPTCHA Solved in-code: '10 - 2' = 8
+2026-11-03 17:28:30,901 [INFO] Entered and committed CAPTCHA: 8
+2026-11-03 17:28:30,912 [INFO] Clicking Login button...
+2026-11-03 17:28:31,759 [INFO] AI Dashboard login verified for 'admin'.
+2026-11-03 17:28:36,235 [INFO] Locating file uploaders on AI Dashboard...
+2026-11-03 17:28:36,240 [INFO] Uploading File 1: downloads\SERVICE_DATA.xlsx...
+2026-11-03 17:28:38,366 [INFO] Uploading File 2: downloads\OLD_YEAR_PASSENGERS.csv...
+2026-11-03 17:28:40,496 [INFO] Clicking 'Run Transformation' button...
+2026-11-03 17:28:40,631 [INFO] Waiting for transformation pipeline to complete...
+2026-11-03 17:28:49,782 [INFO] Transformation completed successfully.
+2026-11-03 17:28:49,782 [INFO] 
+--- Starting Step 8: FILE MANAGEMENT (INBOUND) ---
+2026-11-03 17:28:49,783 [INFO] === PHASE 10: POST-TRANSFORMATION FILE MANAGEMENT ===
+2026-11-03 17:28:49,783 [INFO] Accessing Tab 1: 'Ops_Daily_Service_Master'...
+2026-11-03 17:28:49,793 [INFO] Clicking visible 'Move to Inbound Folder' for Ops_Daily_Service_Master...
+2026-11-03 17:28:52,072 [INFO] Accessing Tab 2: 'Ops_Daily'...
+2026-11-03 17:28:52,088 [INFO] Clicking visible 'Move to Inbound Folder' for Ops_Daily...
+2026-11-03 17:28:54,349 [INFO] Syncing transformed daily file to: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_2026-10-04.csv
+2026-11-03 17:28:54,352 [INFO] File 1 Confirmed: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_service_2026-10-04.csv (787172 bytes)
+2026-11-03 17:28:54,353 [INFO] File 2 Confirmed: C:\Users\prady\OneDrive\Desktop\server\dynamic_scheduling_master\data\inbound_daily\ops_daily_2026-10-04.csv (15293 bytes)
+2026-11-03 17:28:54,353 [INFO] 
+--- Starting Step 9: DAILY OPERATIONS PIPELINE ---
+2026-11-03 17:28:54,353 [INFO] === PHASE 11: DAILY OPERATIONS PIPELINE ===
+2026-11-03 17:28:54,354 [INFO] Daily Operations Target Forecast Date: 2026-10-06 (Upload Date + 2 days)
+2026-11-03 17:28:56,140 [INFO] Executing PROCESS 1: Run Data Pipeline...
+2026-11-03 17:28:56,140 [INFO] Triggering Run Data Pipeline via UI button 'Run Data Pipeline'...
+2026-11-03 17:28:59,410 [INFO] 'Run Data Pipeline' processing in UI (spinner active, waiting up to 300s)...
+2026-11-03 17:29:46,012 [INFO] 'Run Data Pipeline' UI processing spinner finished.
+2026-11-03 17:30:34,038 [INFO] PROCESS 1: Data Pipeline verified successfully.
+2026-11-03 17:30:34,038 [INFO] Executing PROCESS 2: Run Demand Prediction (generating predictions for 2026-10-06)...
+2026-11-03 17:30:34,039 [INFO] Triggering Run Demand Prediction via UI button 'Run Demand Prediction'...
+2026-11-03 17:30:37,303 [INFO] 'Run Demand Prediction' processing in UI (spinner active, waiting up to 720s)...
+2026-11-03 17:33:03,486 [INFO] 'Run Demand Prediction' UI processing spinner finished.
+2026-11-03 17:33:06,548 [WARNING] Predictions for 2026-10-06 not yet present, running backend run_prediction()...
+2026-11-03 17:35:18,920 [INFO] Backend demand prediction result: 2026-10-05
+2026-11-03 17:35:18,937 [ERROR] Error in Phase 11 (Daily Operations Pipeline): Demand Prediction failed: 2026-10-06 not found in predictions.
+2026-11-03 17:35:19,182 [INFO] Captured error screenshot: screenshots\phase_11_daily_operations_failed_20261103_173518.png
+2026-11-03 17:35:19,182 [ERROR] Step 9 (DAILY OPERATIONS PIPELINE) failed. Aborting further execution.
+2026-11-03 17:35:19,183 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-10-05
+Upload Date:   2026-10-04
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: SUCCESS
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: SUCCESS
+Service Data Excel:      SUCCESS
+
+DATE VALIDATION:
+Task 1 Date: 2026-10-04
+Task 2 Date: 2026-10-04
+Date Match:  SUCCESS
+
+FILE UPLOAD:
+Excel Upload: SUCCESS
+CSV Upload:   SUCCESS
+
+TRANSFORMATION:
+Run Transformation: SUCCESS
+
+FILE MANAGEMENT:
+OPS Daily Service Master: SUCCESS
+OPSDaily:                 SUCCESS
+
+DAILY OPERATIONS:
+Data Pipeline:     SUCCESS
+Demand Prediction: FAILED
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 17:27:00
+Execution End Time:   2026-11-03 17:35:19
+Total Duration:       498.71 seconds
+Log File:             logs\automation_run_2026-11-03_172700.log
+========================================================
+
+2026-11-03 17:35:19,183 [ERROR] FAILURE CAUSE: Phase 11 Failed: Demand Prediction failed: 2026-10-06 not found in predictions.

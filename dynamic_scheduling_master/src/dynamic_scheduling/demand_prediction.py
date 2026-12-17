@@ -121,7 +121,7 @@ DEFAULT_CONFIG = {
         "features_file": "features.json",
     },
     "forecast": {
-        "horizon": 2,
+        "horizon": 1,
     },
     "feature_engineering": {
         "outlier_iqr_mult": 3.0,
@@ -1041,10 +1041,15 @@ def load_predictions_file(file_path: Path = PREDICTIONS_FILE) -> pd.DataFrame:
 
 
 def save_predictions_file(df: pd.DataFrame, file_path: Path = PREDICTIONS_FILE) -> None:
+    import os
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    df = df.copy()
     for col in ["run_date", "prediction_date"]:
         if col in df.columns:
             df[col] = pd.to_datetime(df[col])
-    df.to_parquet(file_path, index=False)
+    tmp = file_path.with_name(f".{file_path.name}.{os.getpid()}.tmp")
+    df.to_parquet(tmp, index=False)
+    tmp.replace(file_path)
 
 
 def compute_depot_rolling_or(gold_df: pd.DataFrame, config: dict | None = None) -> dict[str, float]:
@@ -1073,7 +1078,17 @@ def compute_depot_rolling_or(gold_df: pd.DataFrame, config: dict | None = None) 
     return result
 
 
-def add_predictions(predictions_df, run_date, prediction_date, depot_predictions, assumed_or=None, bus_capacity=None, depot_or_dict=None, config: dict | None = None):
+def add_predictions(
+    predictions_df,
+    run_date,
+    prediction_date,
+    depot_predictions,
+    assumed_or=None,
+    bus_capacity=None,
+    depot_or_dict=None,
+    config: dict | None = None,
+    replace_existing: bool = False,
+):
     if config is None:
         config = DEFAULT_CONFIG
     pred_cfg = config["prediction_defaults"]
@@ -1101,8 +1116,17 @@ def add_predictions(predictions_df, run_date, prediction_date, depot_predictions
         }
         new_records.append(record)
     if len(predictions_df) > 0:
-        existing = predictions_df[predictions_df["prediction_date"] == pred_dt]["depot"].tolist()
-        new_records = [r for r in new_records if r["depot"] not in existing]
+        predictions_df = predictions_df.copy()
+        predictions_df["prediction_date"] = pd.to_datetime(predictions_df["prediction_date"])
+        if replace_existing:
+            target_depots = set(depot_predictions.keys())
+            drop_mask = (predictions_df["prediction_date"] == pred_dt) & (
+                predictions_df["depot"].isin(target_depots)
+            )
+            predictions_df = predictions_df[~drop_mask].reset_index(drop=True)
+        else:
+            existing = predictions_df[predictions_df["prediction_date"] == pred_dt]["depot"].tolist()
+            new_records = [r for r in new_records if r["depot"] not in existing]
     if new_records:
         predictions_df = pd.concat([predictions_df, pd.DataFrame(new_records)], ignore_index=True)
     return predictions_df
@@ -1274,15 +1298,21 @@ def construct_future_features(
     depot_master.columns = depot_master.columns.str.lower().str.strip()
     depot_coords = depot_master.set_index("depot")[["lat", "lon"]].to_dict("index")
 
-    # Try forecast API once per depot; cache results
+    # Try forecast API once per depot; cache results (fail fast if offline/historical)
     target_date_str = pd.to_datetime(target_date).strftime("%Y-%m-%d")
     forecast_cache: dict[str, dict | None] = {}
+    consecutive_failures = 0
     for depot in depots:
         coords = depot_coords.get(depot)
-        if coords:
-            forecast_cache[depot] = fetch_weather_forecast(
-                coords["lat"], coords["lon"], target_date_str,
+        if coords and consecutive_failures < 3:
+            fc_res = fetch_weather_forecast(
+                coords["lat"], coords["lon"], target_date_str, timeout=5,
             )
+            forecast_cache[depot] = fc_res
+            if fc_res is None:
+                consecutive_failures += 1
+            else:
+                consecutive_failures = 0
         else:
             forecast_cache[depot] = None
 
@@ -1580,9 +1610,23 @@ def construct_future_features(
 # ---------------------------------------------------------------------------
 
 
-def run_demand_prediction() -> dict:
+def run_demand_prediction(
+    as_of_date: date | None = None,
+    replace_existing: bool = True,
+) -> dict:
     """
     Run the full demand prediction pipeline.
+
+    Parameters
+    ----------
+    as_of_date : date | None
+        Optional operational upload date cutoff. When provided, only Gold data
+        with ``date <= as_of_date`` is used so historical catch-up runs never
+        leak future operational data, and ``prediction_date`` is anchored to
+        ``as_of_date + forecast_horizon``.
+    replace_existing : bool
+        If True, overwrite existing predictions only for the computed
+        ``prediction_date`` while preserving all other dates.
 
     Returns dict with prediction_date, depot_predictions, metrics, backfill_count.
     """
@@ -1590,8 +1634,18 @@ def run_demand_prediction() -> dict:
     config = load_model_config()
     forecast_horizon = config["forecast"]["horizon"]
 
-    # 1. Load and clean gold data
+    # 1. Load and clean gold data (strictly bounded by as_of_date when supplied)
     gold_df = load_gold_data()
+    if as_of_date is not None:
+        cutoff_ts = pd.Timestamp(as_of_date)
+        gold_df = gold_df[gold_df["date"] <= cutoff_ts].reset_index(drop=True)
+        if len(gold_df) == 0:
+            raise ValueError(f"No Gold operational data available on or before {as_of_date.isoformat()}")
+        has_exact_as_of = (gold_df["date"].dt.date == as_of_date).any()
+        if not has_exact_as_of:
+            raise ValueError(
+                f"Expected operational upload date {as_of_date.isoformat()} not found in ops_daily_gold.parquet."
+            )
     gold_df = clip_outliers_iqr(gold_df, config=config)
 
     # 2. Build features
@@ -1681,7 +1735,7 @@ def run_demand_prediction() -> dict:
     low_travel_holidays = ["Vinaya_Chavithi", "Holi"]
     mega_dates, low_dates = [], []
     try:
-        cal_df = pd.read_csv("data/master/holiday_calendar.csv")
+        cal_df = pd.read_csv(HOLIDAY_CALENDAR_CSV)
         for col in cal_df.columns:
             if col.endswith("_dates"):
                 for _, row in cal_df.dropna(subset=[col]).iterrows():
@@ -1721,9 +1775,9 @@ def run_demand_prediction() -> dict:
     )
 
     # 7. Generate T+horizon predictions
-    #    Data goes up to T (max date in gold_df).
-    #    Run date is T+1 (today). Prediction target is T+horizon.
-    max_data_date = gold_df["date"].max().date()
+    #    Data goes up to T (max date in gold_df, or as_of_date).
+    #    Run date is T+1 (schedule date). Prediction target is T+horizon (T+1).
+    max_data_date = as_of_date if as_of_date is not None else gold_df["date"].max().date()
     run_date = max_data_date + timedelta(days=1)
     prediction_date = max_data_date + timedelta(days=forecast_horizon)
 
@@ -1751,6 +1805,7 @@ def run_demand_prediction() -> dict:
         depot_predictions,
         depot_or_dict=depot_or_dict,
         config=config,
+        replace_existing=replace_existing,
     )
 
     # 8. Backfill test-set predictions

@@ -1,0 +1,61 @@
+2026-11-03 13:41:42,477 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 13:41:43,883 [INFO] 
+--- Starting Step 1: AI DASHBOARD LOGIN ---
+2026-11-03 13:41:43,884 [INFO] === PHASE 1: AI DASHBOARD LOGIN ===
+2026-11-03 13:41:43,884 [INFO] Navigating to AI Dashboard: http://172.16.17.241:8501
+2026-11-03 13:41:52,069 [INFO] Processing CAPTCHA verification (Attempt 1/3)...
+2026-11-03 14:48:14,720 [ERROR] Error in Phase 1 (AI Dashboard Login): Locator.is_visible: Target page, context or browser has been closed
+2026-11-03 14:48:14,786 [WARNING] Could not take screenshot for phase_1_ai_login_failed: Page.screenshot: Target page, context or browser has been closed
+2026-11-03 14:48:14,787 [ERROR] Step 1 (AI DASHBOARD LOGIN) failed. Aborting further execution.
+2026-11-03 14:48:14,788 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: FAILED
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 13:41:42
+Execution End Time:   2026-11-03 14:48:14
+Total Duration:       3992.31 seconds
+Log File:             C:\Users\prady\OneDrive\Desktop\server\logs\automation_run_2026-11-03_134142.log
+========================================================
+
+2026-11-03 14:48:14,789 [ERROR] FAILURE CAUSE: Phase 1 Login Failed: Locator.is_visible: Target page, context or browser has been closed

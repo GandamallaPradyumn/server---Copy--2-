@@ -30,8 +30,11 @@ pillow>=10.0.0
 
 # Excel & File Handling
 openpyxl>=3.1.0
+xlrd>=2.0.1
 xlsxwriter>=3.1.0
 pyyaml>=6.0
+pyarrow>=14.0.0
+python-dotenv>=1.0.0
 
 # Web Automation, HTTP & Parsing
 requests>=2.31.0

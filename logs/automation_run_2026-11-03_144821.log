@@ -1,0 +1,136 @@
+2026-11-03 14:48:21,138 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 14:48:22,113 [INFO] 
+--- Starting Step 1: AI DASHBOARD LOGIN ---
+2026-11-03 14:48:22,114 [INFO] === PHASE 1: AI DASHBOARD LOGIN ===
+2026-11-03 14:48:22,114 [INFO] Navigating to AI Dashboard: http://172.16.17.241:8501
+2026-11-03 14:48:28,637 [INFO] Solving CAPTCHA automatically in-code (Attempt 1/5)...
+2026-11-03 14:48:29,957 [INFO] CAPTCHA Solved in-code: '3 + 6' = 9
+2026-11-03 14:49:00,729 [ERROR] Error in Phase 1 (AI Dashboard Login): Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('Login')").first
+    - locator resolved to <button disabled aria-label="" kind="secondary" data-testid="stBaseButton-secondary" class="st-emotion-cache-en1taq ewrlt5x2">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+    48 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+2026-11-03 14:49:00,911 [INFO] Captured error screenshot: C:\Users\prady\OneDrive\Desktop\server\screenshots\phase_1_ai_login_failed_20261103_144900.png
+2026-11-03 14:49:00,911 [ERROR] Step 1 (AI DASHBOARD LOGIN) failed. Aborting further execution.
+2026-11-03 14:49:00,912 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: FAILED
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 14:48:21
+Execution End Time:   2026-11-03 14:49:00
+Total Duration:       39.77 seconds
+Log File:             C:\Users\prady\OneDrive\Desktop\server\logs\automation_run_2026-11-03_144821.log
+========================================================
+
+2026-11-03 14:49:00,913 [ERROR] FAILURE CAUSE: Phase 1 Login Failed: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text('Login')").first
+    - locator resolved to <button disabled aria-label="" kind="secondary" data-testid="stBaseButton-secondary" class="st-emotion-cache-en1taq ewrlt5x2">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+    48 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+

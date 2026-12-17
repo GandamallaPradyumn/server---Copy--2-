@@ -1,0 +1,114 @@
+2026-11-03 15:38:42,908 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 15:38:44,719 [INFO] 
+--- Starting Step 1: AI DASHBOARD LOGIN ---
+2026-11-03 15:38:44,719 [INFO] === PHASE 1: AI DASHBOARD LOGIN ===
+2026-11-03 15:38:44,719 [INFO] Navigating to AI Dashboard: http://172.16.17.241:8501
+2026-11-03 15:38:52,923 [INFO] Entered and committed User ID: admin
+2026-11-03 15:38:55,034 [INFO] Entered and committed Password explicitly between User ID and CAPTCHA.
+2026-11-03 15:38:55,034 [INFO] Solving CAPTCHA automatically in-code (Attempt 1/5)...
+2026-11-03 15:38:56,337 [INFO] CAPTCHA Solved in-code: '7 + 4' = 11
+2026-11-03 15:38:58,045 [INFO] Entered and committed CAPTCHA answer: 11
+2026-11-03 15:38:58,058 [INFO] Login button is enabled and ready.
+2026-11-03 15:38:58,058 [INFO] Clicking Login button...
+2026-11-03 15:38:58,185 [INFO] Login button clicked.
+2026-11-03 15:38:58,909 [INFO] AI Dashboard login verified successfully (CAPTCHA solved automatically in code and Login clicked).
+2026-11-03 15:38:58,909 [INFO] 
+--- Starting Step 2: IDENTIFY SCHEDULE DATE ---
+2026-11-03 15:38:58,909 [INFO] === PHASE 2: IDENTIFY SCHEDULE DATE ===
+2026-11-03 15:38:59,191 [INFO] Selecting 'DYNAMIC SCHEDULING' screen from dropdown...
+2026-11-03 15:39:03,688 [INFO] Identified Schedule Date from system schedule directory: 2026-10-04
+2026-11-03 15:39:03,690 [INFO] Successfully identified & validated Schedule Date: 2026-10-04
+2026-11-03 15:39:03,690 [INFO] 
+--- Starting Step 3: CALCULATE DATA UPLOAD DATE ---
+2026-11-03 15:39:03,690 [INFO] === PHASE 3: CALCULATE DATA UPLOAD DATE ===
+2026-11-03 15:39:03,691 [INFO] Schedule Date:       2026-10-04
+2026-11-03 15:39:03,691 [INFO] Calculated Upload Date: 2026-10-03
+2026-11-03 15:39:03,691 [INFO] From Date:           2026-10-03
+2026-11-03 15:39:03,691 [INFO] To Date:             2026-10-03
+2026-11-03 15:39:03,691 [INFO] 
+--- Starting Step 4: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 15:39:03,691 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 15:39:03,732 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 15:39:12,178 [INFO] TGSRTC Info Portal login authenticated successfully.
+2026-11-03 15:39:12,178 [INFO] 
+--- Starting Step 5: NAVIGATE TO AI TEAM DATA ---
+2026-11-03 15:39:12,178 [INFO] === PHASE 5: NAVIGATE TO AI TEAM DATA ===
+2026-11-03 15:39:12,179 [INFO] Navigating: Clicking on 'DASHBOARDS'...
+2026-11-03 15:39:12,186 [WARNING] Could not find UI element for step 'DASHBOARDS'. Attempting direct URL/menu inspection.
+2026-11-03 15:39:12,186 [INFO] Navigating: Clicking on 'TGSRTC INFO'...
+2026-11-03 15:39:13,347 [INFO] Navigating: Clicking on 'OPD'...
+2026-11-03 15:39:13,354 [WARNING] Could not find UI element for step 'OPD'. Attempting direct URL/menu inspection.
+2026-11-03 15:39:13,355 [INFO] Navigating: Clicking on 'GENERAL REPORTS'...
+2026-11-03 15:39:13,363 [WARNING] Could not find UI element for step 'GENERAL REPORTS'. Attempting direct URL/menu inspection.
+2026-11-03 15:39:13,363 [INFO] Navigating: Clicking on 'OLD OPP MENU'...
+2026-11-03 15:39:13,372 [INFO] '(13) OLD OPP MENU' optional item not present or already active. Proceeding...
+2026-11-03 15:39:13,373 [INFO] Navigating: Clicking on 'DAILY REPORTS'...
+2026-11-03 15:39:13,381 [WARNING] Could not find UI element for step 'DAILY REPORTS'. Attempting direct URL/menu inspection.
+2026-11-03 15:39:13,382 [INFO] Navigating: Clicking on 'AI TEAM DATA'...
+2026-11-03 15:39:13,389 [WARNING] Could not find UI element for step 'AI TEAM DATA'. Attempting direct URL/menu inspection.
+2026-11-03 15:39:15,396 [INFO] Navigated to AI TEAM DATA menu successfully.
+2026-11-03 15:39:15,397 [INFO] 
+--- Starting Step 6: DOWNLOAD OLD YEAR PASSENGERS ---
+2026-11-03 15:39:15,397 [INFO] === PHASE 6: DOWNLOAD OLD YEAR PASSENGERS CSV ===
+2026-11-03 15:39:15,397 [INFO] Opening 'OLD YEAR PASSENGERS' report...
+2026-11-03 15:40:15,407 [ERROR] Error in Phase 6 (Old Year Passengers Download): Locator.wait_for: Timeout 60000ms exceeded.
+Call log:
+  - waiting for locator("text=OLD YEAR PASSENGERS, text=Old Year Passengers").first to be visible
+
+2026-11-03 15:40:15,729 [INFO] Captured error screenshot: screenshots\phase_6_old_year_passengers_failed_20261103_154015.png
+2026-11-03 15:40:15,729 [ERROR] Step 6 (DOWNLOAD OLD YEAR PASSENGERS) failed. Aborting further execution.
+2026-11-03 15:40:15,730 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-10-04
+Upload Date:   2026-10-03
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: SUCCESS
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: FAILED
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: 2026-10-03
+Task 2 Date: 2026-10-03
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 15:38:42
+Execution End Time:   2026-11-03 15:40:15
+Total Duration:       92.82 seconds
+Log File:             logs\automation_run_2026-11-03_153842.log
+========================================================
+
+2026-11-03 15:40:15,730 [ERROR] FAILURE CAUSE: Phase 6 Failed: Locator.wait_for: Timeout 60000ms exceeded.
+Call log:
+  - waiting for locator("text=OLD YEAR PASSENGERS, text=Old Year Passengers").first to be visible
+

@@ -1,0 +1,153 @@
+2026-11-03 16:40:15,127 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 16:40:16,001 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-03 16:40:16,001 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-03 16:40:16,002 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-03 16:40:16,002 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-03 16:40:23,564 [INFO] Entered User ID: JN@AI
+2026-11-03 16:40:25,680 [INFO] Entered Password.
+2026-11-03 16:40:26,947 [INFO] CAPTCHA Solved in-code: '8 - 5' = 3
+2026-11-03 16:40:28,605 [INFO] Entered and committed CAPTCHA: 3
+2026-11-03 16:40:28,622 [INFO] Clicking Login button...
+2026-11-03 16:40:29,496 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-03 16:40:29,704 [INFO] Selecting 'Dynamic Scheduling' screen from dropdown...
+2026-11-03 16:40:34,114 [INFO] Identified Schedule Date from system schedule directory: 2026-10-04
+2026-11-03 16:40:34,116 [INFO] Successfully identified & validated Schedule Date: 2026-10-04
+2026-11-03 16:40:34,116 [INFO] Schedule Date:          2026-10-04
+2026-11-03 16:40:34,116 [INFO] Calculated Upload Date: 2026-10-03
+2026-11-03 16:40:34,116 [INFO] From Date:              2026-10-03
+2026-11-03 16:40:34,117 [INFO] To Date:                2026-10-03
+2026-11-03 16:40:35,753 [INFO] Logged out of JN Depot session; ready for subsequent steps.
+2026-11-03 16:40:35,754 [INFO] 
+--- Starting Step 2: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 16:40:35,754 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 16:40:35,789 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 16:40:44,686 [INFO] TGSRTC Info Portal login authenticated successfully.
+2026-11-03 16:40:44,686 [INFO] 
+--- Starting Step 3: NAVIGATE TO AI TEAM DATA (TGSRTC INFO) ---
+2026-11-03 16:40:44,687 [INFO] === PHASE 5: NAVIGATE TO AI TEAM DATA ===
+2026-11-03 16:40:44,687 [INFO] Direct report endpoints active for TGSRTC Info Portal:
+2026-11-03 16:40:44,687 [INFO]   - Old Year Passengers: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 16:40:44,687 [INFO]   - Service Data:        https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 16:40:44,687 [INFO] 
+--- Starting Step 4: DOWNLOAD OLD YEAR PASSENGERS CSV ---
+2026-11-03 16:40:44,687 [INFO] === PHASE 6: DOWNLOAD OLD YEAR PASSENGERS CSV ===
+2026-11-03 16:40:44,688 [INFO] Opening Old Year Passengers report directly: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 16:40:46,900 [INFO] Setting From Date & To Date = 2026-10-03
+2026-11-03 16:41:04,150 [INFO] Direct download did not trigger on submit, checking page for CSV/Export button...
+2026-11-03 16:41:08,492 [INFO] Report downloaded via CSV Export button: downloads\OLD_YEAR_PASSENGERS.csv
+2026-11-03 16:41:08,502 [INFO] Verified OLD_YEAR_PASSENGERS.csv (Rows: 98, Size: 15763 bytes)
+2026-11-03 16:41:08,502 [INFO] 
+--- Starting Step 5: DOWNLOAD SERVICE DATA EXCEL ---
+2026-11-03 16:41:08,503 [INFO] === PHASE 7: DOWNLOAD SERVICE DATA EXCEL ===
+2026-11-03 16:41:08,503 [INFO] Opening Service Data report directly: https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 16:41:10,768 [INFO] Setting From Date & To Date = 2026-10-03
+2026-11-03 16:41:27,960 [INFO] Direct download did not trigger on run, checking page for Excel Export button...
+2026-11-03 16:41:32,346 [INFO] Service Data downloaded via Excel Export button: downloads\SERVICE_DATA.xlsx
+2026-11-03 16:41:33,607 [INFO] Verified SERVICE_DATA.xlsx (Rows: 10856, Size: 3229371 bytes)
+2026-11-03 16:41:33,608 [INFO] 
+--- Starting Step 6: VALIDATE REPORT DATES ---
+2026-11-03 16:41:33,608 [INFO] === PHASE 8: REPORT DATE VALIDATION ===
+2026-11-03 16:41:33,608 [INFO] Target upload date for validation: 2026-10-03
+2026-11-03 16:41:33,621 [INFO] Task 1 (Old Year Passengers) unique dates in file: <ArrowStringArray>
+['2026-10-03']
+Length: 1, dtype: str
+2026-11-03 16:41:34,847 [INFO] Task 2 (Service Data) unique dates in file: <ArrowStringArray>
+['2026-10-03']
+Length: 1, dtype: str
+2026-11-03 16:41:34,848 [INFO] Report date validation PASSED. Both reports correspond to target upload date.
+2026-11-03 16:41:34,849 [INFO] 
+--- Starting Step 7: AI DASHBOARD ADMIN UPLOAD & TRANSFORM ---
+2026-11-03 16:41:34,849 [INFO] === PHASE 9: AI DASHBOARD FILE UPLOAD & RUN TRANSFORMATION ===
+2026-11-03 16:41:35,876 [INFO] Authenticating to AI Dashboard as 'admin'...
+2026-11-03 16:41:40,726 [INFO] Entered User ID: admin
+2026-11-03 16:41:42,797 [INFO] Entered Password.
+2026-11-03 16:41:44,050 [INFO] CAPTCHA Solved in-code: '4 + 12' = 16
+2026-11-03 16:41:45,753 [INFO] Entered and committed CAPTCHA: 16
+2026-11-03 16:41:45,769 [INFO] Clicking Login button...
+2026-11-03 16:41:46,629 [INFO] AI Dashboard login verified for 'admin'.
+2026-11-03 16:41:51,078 [INFO] Locating file uploaders on AI Dashboard...
+2026-11-03 16:41:51,082 [INFO] Uploading File 1: downloads\SERVICE_DATA.xlsx...
+2026-11-03 16:41:53,221 [INFO] Uploading File 2: downloads\OLD_YEAR_PASSENGERS.csv...
+2026-11-03 16:41:55,349 [INFO] Clicking 'Run Transformation' button...
+2026-11-03 16:41:55,483 [INFO] Waiting for transformation pipeline to complete...
+2026-11-03 16:42:05,100 [INFO] Transformation completed successfully.
+2026-11-03 16:42:05,100 [INFO] 
+--- Starting Step 8: FILE MANAGEMENT (INBOUND) ---
+2026-11-03 16:42:05,100 [INFO] === PHASE 10: POST-TRANSFORMATION FILE MANAGEMENT ===
+2026-11-03 16:42:05,101 [INFO] Accessing Tab 1: 'Ops_Daily_Service_Master'...
+2026-11-03 16:42:05,113 [ERROR] Error in Phase 10 (Post-Transformation File Management): Locator.count: SyntaxError: Failed to execute 'querySelectorAll' on 'Element': ':hidden' is not a valid selector.
+    at query (<anonymous>:5448:41)
+    at <anonymous>:5458:7
+    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)
+    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)
+    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)
+    at <anonymous>:5273:29
+    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)
+    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)
+    at Object.query (<anonymous>:5480:44)
+    at <anonymous>:5438:21
+2026-11-03 16:42:05,372 [INFO] Captured error screenshot: screenshots\phase_10_file_management_failed_20261103_164205.png
+2026-11-03 16:42:05,373 [ERROR] Step 8 (FILE MANAGEMENT (INBOUND)) failed. Aborting further execution.
+2026-11-03 16:42:05,374 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-10-04
+Upload Date:   2026-10-03
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: SUCCESS
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: SUCCESS
+Service Data Excel:      SUCCESS
+
+DATE VALIDATION:
+Task 1 Date: 2026-10-03
+Task 2 Date: 2026-10-03
+Date Match:  SUCCESS
+
+FILE UPLOAD:
+Excel Upload: SUCCESS
+CSV Upload:   SUCCESS
+
+TRANSFORMATION:
+Run Transformation: SUCCESS
+
+FILE MANAGEMENT:
+OPS Daily Service Master: FAILED
+OPSDaily:                 FAILED
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 16:40:15
+Execution End Time:   2026-11-03 16:42:05
+Total Duration:       110.25 seconds
+Log File:             logs\automation_run_2026-11-03_164015.log
+========================================================
+
+2026-11-03 16:42:05,374 [ERROR] FAILURE CAUSE: Phase 10 Failed: Locator.count: SyntaxError: Failed to execute 'querySelectorAll' on 'Element': ':hidden' is not a valid selector.
+    at query (<anonymous>:5448:41)
+    at <anonymous>:5458:7
+    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)
+    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)
+    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)
+    at <anonymous>:5273:29
+    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)
+    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)
+    at Object.query (<anonymous>:5480:44)
+    at <anonymous>:5438:21

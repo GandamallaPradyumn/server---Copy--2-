@@ -1,0 +1,67 @@
+2026-11-05 11:50:02,933 [INFO] Initializing Playwright Chromium automation session...
+2026-11-05 11:50:03,800 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-05 11:50:03,800 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-05 11:50:03,800 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-05 11:50:03,800 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-05 11:50:07,018 [ERROR] Error in JN Schedule Date Check: Page.goto: net::ERR_CONNECTION_REFUSED at http://172.16.17.241:8501/
+Call log:
+  - navigating to "http://172.16.17.241:8501/", waiting until "networkidle"
+
+2026-11-05 11:50:07,174 [INFO] Captured error screenshot: screenshots\phase_1_jn_check_failed_20261105_115007.png
+2026-11-05 11:50:07,174 [ERROR] Step 1 (JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE) failed. Aborting further execution.
+2026-11-05 11:50:07,175 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: N/A
+Upload Date:   N/A
+
+AI DASHBOARD:
+Login: FAILED
+
+TGSRTC INFO:
+Login: PENDING
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: PENDING
+Service Data Excel:      PENDING
+
+DATE VALIDATION:
+Task 1 Date: N/A
+Task 2 Date: N/A
+Date Match:  PENDING
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-05 11:50:02
+Execution End Time:   2026-11-05 11:50:07
+Total Duration:       4.24 seconds
+Log File:             logs\automation_run_2026-11-05_115002.log
+========================================================
+
+2026-11-05 11:50:07,175 [ERROR] FAILURE CAUSE: JN Check Failed: Page.goto: net::ERR_CONNECTION_REFUSED at http://172.16.17.241:8501/
+Call log:
+  - navigating to "http://172.16.17.241:8501/", waiting until "networkidle"
+

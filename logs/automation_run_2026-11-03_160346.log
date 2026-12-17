@@ -1,0 +1,108 @@
+2026-11-03 16:03:46,090 [INFO] Initializing Playwright Chromium automation session...
+2026-11-03 16:03:46,941 [INFO] 
+--- Starting Step 1: JN DEPOT LOGIN & IDENTIFY SCHEDULE DATE ---
+2026-11-03 16:03:46,941 [INFO] === PHASE 1: JN DEPOT LOGIN & SCHEDULE DATE IDENTIFICATION ===
+2026-11-03 16:03:46,942 [INFO] Checking Schedule Date via JN Depot login (JN@AI)...
+2026-11-03 16:03:46,942 [INFO] Authenticating to AI Dashboard as 'JN@AI'...
+2026-11-03 16:03:54,297 [INFO] Entered User ID: JN@AI
+2026-11-03 16:03:56,180 [INFO] Entered Password.
+2026-11-03 16:03:57,445 [INFO] CAPTCHA Solved in-code: '9 - 8' = 1
+2026-11-03 16:03:59,099 [INFO] Entered and committed CAPTCHA: 1
+2026-11-03 16:03:59,113 [INFO] Clicking Login button...
+2026-11-03 16:03:59,910 [INFO] AI Dashboard login verified for 'JN@AI'.
+2026-11-03 16:04:00,076 [INFO] Selecting 'Dynamic Scheduling' screen from dropdown...
+2026-11-03 16:04:04,450 [INFO] Identified Schedule Date from system schedule directory: 2026-10-04
+2026-11-03 16:04:04,453 [INFO] Successfully identified & validated Schedule Date: 2026-10-04
+2026-11-03 16:04:04,453 [INFO] Schedule Date:          2026-10-04
+2026-11-03 16:04:04,453 [INFO] Calculated Upload Date: 2026-10-03
+2026-11-03 16:04:04,454 [INFO] From Date:              2026-10-03
+2026-11-03 16:04:04,454 [INFO] To Date:                2026-10-03
+2026-11-03 16:04:06,089 [INFO] Logged out of JN Depot session; ready for subsequent steps.
+2026-11-03 16:04:06,089 [INFO] 
+--- Starting Step 2: TGSRTC INFO PORTAL LOGIN ---
+2026-11-03 16:04:06,090 [INFO] === PHASE 4: TGSRTC INFO PORTAL LOGIN ===
+2026-11-03 16:04:06,127 [INFO] Opening TGSRTC Info Portal: https://129.225.72.83/main/
+2026-11-03 16:04:14,716 [INFO] TGSRTC Info Portal login authenticated successfully.
+2026-11-03 16:04:14,717 [INFO] 
+--- Starting Step 3: NAVIGATE TO AI TEAM DATA (TGSRTC INFO) ---
+2026-11-03 16:04:14,717 [INFO] === PHASE 5: NAVIGATE TO AI TEAM DATA ===
+2026-11-03 16:04:14,717 [INFO] Direct report endpoints active for TGSRTC Info Portal:
+2026-11-03 16:04:14,717 [INFO]   - Old Year Passengers: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 16:04:14,717 [INFO]   - Service Data:        https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 16:04:14,718 [INFO] 
+--- Starting Step 4: DOWNLOAD OLD YEAR PASSENGERS CSV ---
+2026-11-03 16:04:14,718 [INFO] === PHASE 6: DOWNLOAD OLD YEAR PASSENGERS CSV ===
+2026-11-03 16:04:14,718 [INFO] Opening Old Year Passengers report directly: https://129.225.72.83/main/ogchart/date_earn_psng
+2026-11-03 16:04:17,009 [INFO] Setting From Date & To Date = 2026-10-03
+2026-11-03 16:04:34,228 [INFO] Direct download did not trigger on submit, checking page for CSV/Export button...
+2026-11-03 16:04:38,547 [INFO] Report downloaded via CSV Export button: downloads\OLD_YEAR_PASSENGERS.csv
+2026-11-03 16:04:38,563 [INFO] Verified OLD_YEAR_PASSENGERS.csv (Rows: 98, Size: 15763 bytes)
+2026-11-03 16:04:38,563 [INFO] 
+--- Starting Step 5: DOWNLOAD SERVICE DATA EXCEL ---
+2026-11-03 16:04:38,563 [INFO] === PHASE 7: DOWNLOAD SERVICE DATA EXCEL ===
+2026-11-03 16:04:38,564 [INFO] Opening Service Data report directly: https://129.225.72.83/main/ogchart/ser_date
+2026-11-03 16:04:40,836 [INFO] Setting From Date & To Date = 2026-10-03
+2026-11-03 16:04:58,037 [INFO] Direct download did not trigger on run, checking page for Excel Export button...
+2026-11-03 16:05:03,053 [INFO] Service Data downloaded via Excel Export button: downloads\SERVICE_DATA.xlsx
+2026-11-03 16:05:04,332 [INFO] Verified SERVICE_DATA.xlsx (Rows: 10856, Size: 3229371 bytes)
+2026-11-03 16:05:04,332 [INFO] 
+--- Starting Step 6: VALIDATE REPORT DATES ---
+2026-11-03 16:05:04,333 [INFO] === PHASE 8: REPORT DATE VALIDATION ===
+2026-11-03 16:05:04,333 [INFO] Target upload date for validation: 2026-10-03
+2026-11-03 16:05:04,339 [INFO] Task 1 (Old Year Passengers) unique dates in file: <ArrowStringArray>
+['2026-03-10']
+Length: 1, dtype: str
+2026-11-03 16:05:04,339 [ERROR] Error in Phase 8 (Report Date Validation): Date mismatch in Task 1: Found 2026-03-10, expected 2026-10-03
+2026-11-03 16:05:04,340 [ERROR] Step 6 (VALIDATE REPORT DATES) failed. Aborting further execution.
+2026-11-03 16:05:04,340 [INFO] 
+========================================================
+TGSRTC DYNAMIC SCHEDULING DAILY REFRESH
+========================================================
+
+Schedule Date: 2026-10-04
+Upload Date:   2026-10-03
+
+AI DASHBOARD:
+Login: SUCCESS
+
+TGSRTC INFO:
+Login: SUCCESS
+
+REPORT DOWNLOAD:
+Old Year Passengers CSV: SUCCESS
+Service Data Excel:      SUCCESS
+
+DATE VALIDATION:
+Task 1 Date: 2026-10-03
+Task 2 Date: 2026-10-03
+Date Match:  FAILED
+
+FILE UPLOAD:
+Excel Upload: PENDING
+CSV Upload:   PENDING
+
+TRANSFORMATION:
+Run Transformation: PENDING
+
+FILE MANAGEMENT:
+OPS Daily Service Master: PENDING
+OPSDaily:                 PENDING
+
+DAILY OPERATIONS:
+Data Pipeline:     PENDING
+Demand Prediction: PENDING
+Supply Scheduling: PENDING
+
+FINAL VERIFICATION:
+Date Verification: PENDING
+JN Verification:   PENDING
+
+OVERALL STATUS: FAILED
+========================================================
+Execution Start Time: 2026-11-03 16:03:46
+Execution End Time:   2026-11-03 16:05:04
+Total Duration:       78.25 seconds
+Log File:             logs\automation_run_2026-11-03_160346.log
+========================================================
+
+2026-11-03 16:05:04,341 [ERROR] FAILURE CAUSE: Phase 8 Date Validation Failed: Date mismatch in Task 1: Found 2026-03-10, expected 2026-10-03
