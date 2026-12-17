@@ -1,24 +1,26 @@
 # TGSRTC AI Operations & Dynamic Scheduling Platform
 
-An enterprise-grade AI, Analytics, and Dynamic Scheduling platform built for the **Telangana State Road Transport Corporation (TGSRTC)**. This system unifies multi-tier operational dashboards, real-time KPI ratio monitoring, automated machine learning forecasts, an AI-powered RAG assistant, and an automated T+2 dynamic bus scheduling engine.
+An enterprise-grade AI, Analytics, and Dynamic Scheduling platform built for the **Telangana State Road Transport Corporation (TGSRTC)**. This system unifies multi-tier operational dashboards, real-time KPI ratio monitoring, automated machine learning forecasts, an AI-powered RAG assistant, an automated **T+1** dynamic bus scheduling engine, and end-to-end Playwright portal automation.
 
 ---
 
 ## 📌 Table of Contents
 - [System Architecture](#-system-architecture)
 - [Key Features](#-key-features)
-  - [1. Role-Based Portals (Corporation, RM, DM, Admin)](#1-role-based-portals)
+  - [1. Role-Based Portals](#1-role-based-portals)
   - [2. Operational Analytics & The 8 Core Ratios](#2-operational-analytics--the-8-core-ratios)
   - [3. AI Dynamic Scheduling Engine](#3-ai-dynamic-scheduling-engine)
   - [4. RAG-Powered Conversational AI](#4-rag-powered-conversational-ai)
   - [5. Machine Learning & Forecasting Models](#5-machine-learning--forecasting-models)
   - [6. Security & Defense-in-Depth](#6-security--defense-in-depth)
+  - [7. End-to-End Automation & Regional Reporting](#7-end-to-end-automation--regional-reporting)
 - [Project Structure](#-project-structure)
 - [Tech Stack](#-tech-stack)
 - [Installation & Setup](#-installation--setup)
 - [Configuration](#-configuration)
 - [Running the Services](#-running-the-services)
-- [Database Schema & Migration](#-database-schema--migration)
+- [End-to-End Dynamic Scheduling Automation](#-end-to-end-dynamic-scheduling-automation-tgsrtc_automation_agentpy)
+- [Security Best Practices](#-security-best-practices)
 
 ---
 
@@ -27,13 +29,15 @@ An enterprise-grade AI, Analytics, and Dynamic Scheduling platform built for the
 ```mermaid
 flowchart TD
     subgraph Data Layer
-        A1[Daily Ops CSV / Portals] --> B1[ETL Pipeline & Ingestion]
+        A0[TGSRTC Info Portal & Playwright Agent] --> A1[Daily Ops CSV / Service Excel]
+        A1 --> T1[Shared Transformer & Validation]
+        T1 --> B1[ETL Pipeline & Ingestion]
         B1 --> DB[(MySQL Database)]
         B1 --> Parquet[(Gold Parquet Lake)]
     end
 
     subgraph Intelligence & Analytics Layer
-        Parquet --> C1[XGBoost T+2 Demand Forecaster]
+        Parquet --> C1[XGBoost T+1 Demand Forecaster]
         Parquet --> C2[Linear / Gradient Boost KMS & HRS Models]
         DB --> C3[8 Core Productivity Ratios Engine]
         DB --> C4[Action Plan Tracker]
@@ -43,7 +47,7 @@ flowchart TD
 
     subgraph Application & User Layer
         C1 --> D1[Dynamic Scheduling Policy Engine]
-        D1 --> E1[Optimized Service Schedules Excel / JSON]
+        D1 --> E1[Optimized Schedules & Regional Excel Reports]
         C3 & C4 & C2 --> E2[Streamlit Role-Based Dashboard]
         C6 --> E3[FastAPI Operational Insights AI]
         E2 --> F[Corporation / RM / DM / Admin Users]
@@ -68,15 +72,16 @@ Tracks operational health across key labor and fleet efficiency indices against 
 - **Special Off (%)**: Night out / Inter-city allowance.
 - **Spot Absenteeism & Long Leave (%)**: Real-time crew availability metrics.
 - **Double Duty (%)** & **Off Cancellation (%)**: Driver workload balancing.
-- **Fleet Utilization & Service Cut Analytics**: Analysis of canceled vs. planned trips (`krmr_cut_services_analysis.py`).
+- **Fleet Utilization & Service Cut Analytics**: Analysis of predicted vs. actual cut services across depots and regions (`all_regions_cut_services_analysis.py`, `krmr_cut_services_analysis.py`, `cut.py`).
 
 ### 3. AI Dynamic Scheduling Engine
 Located in `dynamic_scheduling_master/`:
-- **Stage 1 (Data Ingestion)**: Ingests raw depot and service CSVs, validates bounds, joins with holiday and Telugu festival calendars, and creates the GOLD Parquet layer.
-- **Stage 2 (Demand Prediction)**: Trains an **XGBoost** model incorporating weather, calendar cycles, and historical lag features to forecast demand at T+2 days.
-- **Stage 3 (Supply Scheduling)**: Executes policy-driven adjustments:
+- **Shared Transformation (`src/dynamic_scheduling/transformer.py`, `buttons.py`)**: Parses daily portal HTML/Excel/CSV reports, maps depot aliases against `depot_master.csv` and `service_master.csv`, and generates deterministic inbound CSVs.
+- **Stage 1 (Data Ingestion - `data_pipeline.py`)**: Ingests raw depot and service CSVs, validates bounds, joins with holiday and Telugu festival calendars, and updates the GOLD Parquet layer.
+- **Stage 2 (Demand Prediction - `demand_prediction.py`)**: Trains and executes an **XGBoost** model incorporating weather, calendar cycles, and historical lag features to forecast demand at **T+1** days (`forecast.horizon: 1`).
+- **Stage 3 (Supply Scheduling - `supply_scheduling.py`)**: Executes policy-driven adjustments:
   - *Delta-KMs Engine*: Adjusts trip frequencies to optimize fuel and vehicle wear.
-  - *EPK/OR Engine*: Uses Earnings Per Kilometer thresholds to cut unprofitable runs and add high-yield services.
+  - *EPK/OR Engine*: Uses Earnings Per Kilometer and Occupancy Ratio thresholds to cut unprofitable runs and add high-yield services.
 
 ### 4. RAG-Powered Conversational AI
 - **FastAPI Engine (`app.py`)**: High-throughput REST API for querying operational intelligence.
@@ -92,6 +97,11 @@ Located in `dynamic_scheduling_master/`:
 - **Anti-Bot & Automation (`captcha_utils.py`)**: Visual CAPTCHA generation with EasyOCR / OpenCV validation.
 - **HTTP Hardening (`security_headers.py`, `nginx_security.conf`)**: Enforces strict CSP, X-Frame-Options, HSTS, and rate-limiting rules.
 
+### 7. End-to-End Automation & Regional Reporting
+- **Playwright Automation Agent (`tgsrtc_automation_agent.py`, `run_tgsrtc_automation.bat`)**: Automates JN depot schedule-date lookup, TGSRTC Info Portal login, report downloads, date validation, AI Dashboard upload/transformation, inbound file routing, daily pipeline execution, and final JN verification with masked password logging (`PasswordMaskingFilter`).
+- **All-Regions Prediction Reports (`all_regions_prediction.py`)**: Generates formatted multi-sheet Excel workbooks (`all_regions_prediction.xlsx`) comparing predicted vs. actual passenger-KMs and errors across all TGSRTC regions and depots.
+- **Automated Test Suite (`tests/test_tgsrtc_automation.py`)**: Pytest suite covering transformation, data pipeline validation, demand prediction, catch-up, failure, and recovery scenarios in isolated temp directories.
+
 ---
 
 ## 📂 Project Structure
@@ -103,13 +113,28 @@ server/
 ├── auth.py                            # Authentication, session manager & password security
 ├── db_config.py                       # SQLAlchemy engine & MySQL connection pooling
 ├── config.json                        # Database, application & path configuration
+├── .env.example                       # Environment template for automation & portal secrets
 ├── requirements.txt                   # Complete Python dependencies
 │
-├── dynamic_scheduling_master/         # AI-driven T+2 Dynamic Bus Scheduling System
+├── tgsrtc_automation_agent.py         # End-to-end Playwright automation runner
+├── run_tgsrtc_automation.bat          # Windows batch wrapper for scheduled automation
+├── all_regions_prediction.py          # Region & depot prediction vs actual Excel generator
+├── all_regions_cut_services_analysis.py # Region-wide cut services analysis workbook generator
+├── krmr_cut_services_analysis.py      # Karimnagar region cut services analysis
+├── cut.py                             # Depot cut services analysis & report helpers
+│
+├── dynamic_scheduling_master/         # AI-driven T+1 Dynamic Bus Scheduling System
 │   ├── app.py                         # Dynamic Scheduling Streamlit UI
-│   ├── src/dynamic_scheduling/        # Core pipeline: Ingest -> Predict -> Schedule
-│   ├── data/                          # Master data, calendars, raw & gold parquets
-│   └── model/                         # Trained XGBoost models & hyperparameters
+│   ├── buttons.py                     # Admin upload, transformation & pipeline UI controls
+│   ├── src/dynamic_scheduling/        # Core pipeline: Transform -> Ingest -> Predict -> Schedule
+│   │   ├── transformer.py             # Shared deterministic HTML/Excel/CSV report transformer
+│   │   ├── data_pipeline.py           # Inbound validation & Gold Parquet builder
+│   │   ├── demand_prediction.py       # XGBoost T+1 demand forecasting engine
+│   │   ├── supply_scheduling.py       # EPK/OR dynamic supply scheduling engine
+│   │   ├── ops_dashboard.py           # Scheduling & accuracy visualization helpers
+│   │   └── prediction_vs_actual.py    # Prediction vs actual dashboard component
+│   ├── data/                          # Master data, calendars, inbound, processed & feature parquets
+│   └── model/xgb_v1/                  # Trained XGBoost model, features.json & config.yaml
 │
 ├── Action_plan_*.py                   # DM, RM, and Corporation action plan modules
 ├── Input_Data_*.py                    # Multi-tier daily operational data forms
@@ -123,7 +148,12 @@ server/
 ├── retriever.py                       # FAISS vector similarity retriever
 ├── captcha_utils.py                   # CAPTCHA generation and validation
 ├── security_headers.py                # HTTP security middleware headers
-└── nginx_security.conf                # Nginx reverse proxy hardening configuration
+├── nginx_security.conf                # Nginx reverse proxy hardening configuration
+│
+├── tests/                             # Automated test suite (test_tgsrtc_automation.py)
+├── downloads/                         # Portal downloaded CSV/Excel staging directory
+├── logs/                              # Automation execution logs
+└── screenshots/                       # Failure diagnostics screenshots from Playwright runs
 ```
 
 ---
@@ -135,16 +165,17 @@ server/
 | **Web Dashboard** | Streamlit, Streamlit-AgGrid, Altair, Plotly |
 | **API Backend** | FastAPI, Uvicorn, Pydantic |
 | **Database & ORM** | MySQL, SQLAlchemy, PyMySQL, mysql-connector-python |
-| **Machine Learning** | XGBoost, Scikit-Learn, Joblib, Pandas, NumPy |
+| **Machine Learning** | XGBoost, Scikit-Learn, Joblib, Pandas, NumPy, PyArrow |
 | **AI / RAG / LLM** | Groq API (Llama 3.3 70B), FAISS, Sentence Transformers |
-| **Security & Vision** | Bcrypt, OpenCV, EasyOCR, Playwright, BeautifulSoup4 |
+| **Automation & Testing** | Playwright, BeautifulSoup4, RapidFuzz, Pytest, python-dotenv |
+| **Reporting & Security** | OpenPyXL, XlsxWriter, PyYAML, Bcrypt, OpenCV, EasyOCR |
 
 ---
 
 ## ⚡ Installation & Setup
 
 ### 1. Prerequisites
-- **Python 3.10+** (Python 3.11 recommended)
+- **Python 3.10+** (Python 3.11+ recommended)
 - **MySQL Server 8.0+**
 - **Git**
 
@@ -166,6 +197,8 @@ source .venv/bin/activate
 ### 4. Install Dependencies
 ```bash
 pip install -r requirements.txt
+# For Playwright browser automation:
+playwright install chromium
 ```
 
 ---
@@ -187,6 +220,8 @@ Create or verify `config.json` in the root directory:
 ```
 
 ### Environment Variables
+Copy `.env.example` to `.env` and populate your environment-specific URLs, credentials, and directories for `tgsrtc_automation_agent.py`.
+
 For the RAG and LLM API service, export your Groq API key:
 
 ```powershell
@@ -220,11 +255,16 @@ python create_rag_documents.py
 python build_faiss_index.py
 ```
 
----
+### 4. Generate All-Regions Prediction vs Actual Report
+```bash
+python all_regions_prediction.py --region ALL --start-date 2026-11-01 --end-date 2026-11-09 --error-mode pct
+```
+Supports `--region`, `--start-date`, `--end-date`, `--output`, `--error-mode` (`pct` or `diff`), and `--predict-missing`.
 
-## 🔒 Security Best Practices
-- Keep your production database passwords and `GROQ_API_KEY` in environment variables.
-- Large datasets (`.csv`, `.zip`, `.parquet`) are excluded via `.gitignore` to prevent repository bloat and ensure sensitive operational records remain protected.
+### 5. Run the Automated Test Suite
+```bash
+pytest tests/test_tgsrtc_automation.py
+```
 
 ---
 
@@ -234,25 +274,21 @@ python build_faiss_index.py
 - **Today**: current Indian calendar date (`IST`).
 - **Yesterday**: `Today - 1 day` (maximum allowed operational `Upload Date`).
 - **Upload Date (`T`)**: earliest pending/incomplete operational date.
-- **Expected Prediction Date & Schedule Date**: `Upload Date + 1 day` (`T + 1`, reconciled across `demand_prediction.py` and `model/xgb_v1/config.yaml` with `forecast.horizon: 1`).
+- **Expected Prediction Date & Schedule Date**: `Upload Date + 1 day` (`T + 1`, configured in `dynamic_scheduling_master/model/xgb_v1/config.yaml` with `forecast.horizon: 1`).
 - Future operational dates (`> Yesterday IST`) are strictly rejected.
 
-### CLI Execution Modes
+### Execution (Windows & Linux)
+All settings (`AI_DASHBOARD_URL`, `TGSRTC_INFO_URL`, credentials, `HEADLESS`, `BROWSER_TIMEOUT_MS`, `DOWNLOAD_DIR`, `INBOUND_FOLDER`, `LOG_DIR`, `SCREENSHOT_DIR`) are loaded from `.env` via `python-dotenv`:
+
+```powershell
+# Windows (direct or via run_tgsrtc_automation.bat)
+python tgsrtc_automation_agent.py
+run_tgsrtc_automation.bat
+```
+
 ```bash
-# 1. Default automatic catch-up mode (processes all pending dates sequentially up to yesterday IST)
+# Linux (headless mode)
 HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py
-
-# 2. Specific date recovery mode
-/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --date 2026-11-26
-
-# 3. Date range recovery mode
-/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --from-date 2026-11-26 --to-date 2026-12-01
-
-# 4. Verification-only mode (checks SQL, Gold, Predictions, Schedules & Dashboards without modifying data)
-/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --verify-only
-
-# 5. Dry-run mode (identifies pending dates & planned operations without modifying anything)
-/usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --dry-run
 ```
 
 ### Rocky Linux 8.10 Deployment & Crontab Setup
@@ -264,13 +300,16 @@ HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py
    /usr/bin/python3 -m playwright install chromium
    sudo /usr/bin/python3 -m playwright install-deps chromium
    ```
-3. Verify the Python interpreter, Playwright launch, and dry-run detection:
-   ```bash
-   HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py --dry-run
-   ```
-4. Configure crontab (every 15 minutes; `fcntl.flock` prevents overlapping runs):
+3. Configure crontab (every 15 minutes):
    ```cron
    */15 * * * * cd /home/git/server && HEADLESS=true /usr/bin/python3 /home/git/server/tgsrtc_automation_agent.py >> /home/git/server/logs/cron_automation.log 2>&1
    ```
    *(Review and install manually via `crontab -e` — do not modify production crontab blindly.)*
+
+---
+
+## 🔒 Security Best Practices
+- Keep production database passwords, portal credentials, and `GROQ_API_KEY` in `.env` or environment variables—never commit `.env` to Git.
+- `tgsrtc_automation_agent.py` applies `PasswordMaskingFilter` to redact configured secrets from log output.
+- Large datasets (`ops_daily_service_raw.csv`, `*.zip`) and generated outputs (`dynamic_scheduling_master/output/`, `data/archive/`, `data/cache/`) are excluded via `.gitignore`.
 
